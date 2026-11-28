@@ -38,7 +38,6 @@ The script reads the admin name/email/password from `.env`; there are no hard-co
 
 ## API and authentication
 - `POST /api/auth/phone/send-otp` / `verify-otp` — **primary**: mobile signup (`purpose:"register"`, name required, email optional) and login (`purpose:"login"`)
-- `POST /api/auth/phone/link/send-otp` / `verify-otp` — signed-in legacy/Google account adds a verified mobile number
 - `POST /api/auth/logout`, `POST /api/auth/logout-all` — clear this session / revoke every session
 - `POST /api/auth/register` + `POST /api/auth/login` — legacy email + password accounts (still supported)
 - `GET /api/auth/me` — current authenticated user

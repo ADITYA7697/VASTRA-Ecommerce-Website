@@ -70,7 +70,7 @@
 .email-login input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:12px;border:1px solid #d8ded8;border-radius:8px;font:inherit}
 .signup-box label small{color:#6c756f;font-weight:400}
 .phone-status{display:block;font-size:.8rem;margin-top:4px;color:#087443}
-#phoneVerifyPanel{margin:14px 0}
+
 @media(max-width:420px){.phone-row{grid-template-columns:1fr}}
 
 /* My Orders and seven-day returns */
@@ -204,3 +204,19 @@
 @media(max-width:980px){.up-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.up-form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.up-form-grid label.wide{grid-column:span 2}}
 @media(max-width:860px){.up-shell{grid-template-columns:minmax(0,1fr)}.up-side{position:static}.up-nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.up-nav-link{flex:none;white-space:nowrap;border:1px solid var(--line)}.up-two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.up-hero{padding:16px}.up-hero-actions{width:100%}.up-hero-actions .up-btn{flex:1}.up-stats{gap:10px}.up-stat{padding:12px}.up-form-grid{grid-template-columns:minmax(0,1fr)}.up-form-grid label.wide{grid-column:auto}.up-card{padding:16px}.up-form-actions .up-btn{flex:1}}
+
+/* Order cancellation */
+.cancel-panel{margin-top:14px;padding:14px 16px;border:1px solid #f1d0cc;border-radius:14px;background:#fff8f7}
+.cancel-panel summary{cursor:pointer;font-weight:700;color:var(--red,#b42318)}
+.cancel-panel .cancel-form{margin-top:12px}
+.cancel-panel p{margin:8px 0 0;font-size:.88rem;color:var(--muted,#667085)}
+.cancel-panel.cancelled strong{color:var(--red,#b42318)}
+.btn.danger-btn{background:var(--red,#b42318);border-color:var(--red,#b42318);color:#fff}
+.order-status[data-status="cancelled"]{background:#fdecea;color:var(--red,#b42318)}
+
+/* Checkout: saved address summary */
+.checkout-fields[hidden]{display:none}
+.saved-address{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 16px;border:1px solid var(--line,#e4e9e3);border-radius:14px;background:#f7faf7}
+.saved-address p{margin:4px 0 0;color:var(--muted,#667085);font-size:.92rem}
+.saved-address .link-btn{flex:none;font-weight:700}
+.success-icon.cancelled{background:#fdecea;color:var(--red,#b42318)}

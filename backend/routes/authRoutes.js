@@ -10,8 +10,6 @@ const identity = require("../controllers/identityController");
 r.post("/google", wrap(identity.googleLogin));
 r.post("/phone/send-otp", wrap(identity.sendPhoneOtp));
 r.post("/phone/verify-otp", wrap(identity.verifyPhoneOtp));
-r.post("/phone/link/send-otp", protect, wrap(identity.sendLinkOtp));
-r.post("/phone/link/verify-otp", protect, wrap(identity.verifyLinkOtp));
 r.post("/logout", wrap(c.logout));
 r.post("/logout-all", protect, wrap(c.logoutAll));
 r.post("/forgot-password", wrap(c.forgotPassword));

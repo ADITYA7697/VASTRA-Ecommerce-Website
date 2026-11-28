@@ -30,6 +30,14 @@ const schema = new mongoose.Schema({
     note: { type: String, default: "", maxlength: 500 },
     status: { type: String, enum: ["none", "requested", "approved", "rejected", "completed"], default: "none" },
     requestedAt: { type: Date, default: null }
+  },
+  cancellation: {
+    reason: { type: String, enum: ["changed_mind", "ordered_by_mistake", "found_better_price", "delivery_too_slow", "wrong_address", "payment_issue", "other"], default: undefined },
+    note: { type: String, default: "", maxlength: 500 },
+    cancelledBy: { type: String, enum: ["customer", "admin"], default: undefined },
+    cancelledAt: { type: Date, default: null },
+    refundStatus: { type: String, enum: ["none", "pending", "processed"], default: "none" },
+    refundId: { type: String, default: "" }
   }
 }, { timestamps: true });
 module.exports = mongoose.model("Order", schema);

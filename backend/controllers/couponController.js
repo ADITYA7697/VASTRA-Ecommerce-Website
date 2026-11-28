@@ -11,7 +11,7 @@ async function validateCoupon(user, code, subtotal) {
   const coupon = await Coupon.findOne({code:clean, active:true});
   if (!coupon || coupon.active === false || (coupon.startsAt && coupon.startsAt > new Date()) || (coupon.expiresAt && coupon.expiresAt < new Date()) || (coupon.maxUses && coupon.uses >= coupon.maxUses)) throw Object.assign(new Error('Coupon is invalid, inactive, expired, or fully used.'),{status:400});
   if (coupon.eligibility === 'first_order') {
-    const prior = await Order.exists({user:user._id});
+    const prior = await Order.exists({user:user._id, status:{$ne:'cancelled'}});
     if (prior) throw Object.assign(new Error('VASTRA20 is only for your first order.'),{status:400});
   }
   if (coupon.eligibility === 'account_age_365') {

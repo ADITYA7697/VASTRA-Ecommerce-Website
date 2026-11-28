@@ -45,7 +45,6 @@ exports.googleLogin = async (req, res) => {
 /* ------------------------------------------------------------------ mobile OTP ------------------------------------------------------------------
  * purpose=register : new account (name required, email optional) -> verified phone becomes the unique login ID
  * purpose=login    : existing account with a VERIFIED number
- * purpose=link     : signed-in legacy/email/Google account adds + verifies a mobile number (no merging of accounts)
  * Business rules live here, not in the browser. */
 
 /** Validates the request for a purpose and returns the cleaned inputs (or sends the error response and returns null). */
@@ -72,9 +71,6 @@ async function prepare(req, res, purpose) {
     out.extra = extra.value;
   } else if (purpose === 'login') {
     if (!holder) { fail(res, 404, 'NO_ACCOUNT', 'No account found for this mobile number. Please create an account.'); return null; }
-  } else if (purpose === 'link') {
-    if (req.user.phoneVerified && req.user.phone === phone) { fail(res, 400, 'ALREADY_VERIFIED', 'This number is already verified on your account.'); return null; }
-    if (holder && String(holder._id) !== String(req.user._id)) { fail(res, 409, 'PHONE_EXISTS', 'This mobile number is already registered to another account.'); return null; }
   }
   return out;
 }
@@ -82,11 +78,6 @@ async function prepare(req, res, purpose) {
 function cleanExtras(body) {
   const v = {};
   if (body.gender) { if (!['Male', 'Female', 'Other'].includes(body.gender)) return { error: 'Invalid gender.' }; v.gender = body.gender; }
-  if (body.dateOfBirth) {
-    const d = new Date(body.dateOfBirth);
-    if (Number.isNaN(d.getTime()) || d > new Date() || d.getFullYear() < 1900) return { error: 'Enter a valid date of birth.' };
-    v.dateOfBirth = d;
-  }
   if (body.address && typeof body.address === 'object') {
     const a = {};
     for (const k of ['line1', 'line2', 'city', 'state', 'postalCode']) if (body.address[k]) a[k] = String(body.address[k]).trim().slice(0, 120);
@@ -138,16 +129,8 @@ const verifyFor = purpose => async (req, res) => {
     }
     return res.status(201).json({ success: true, user: publicUser(user), ...startSession(res, user), message: 'Account created. Welcome to VASTRA!' });
   }
-  // link
-  req.user.phone = ctx.phone; req.user.phoneVerified = true; req.user.phoneVerifiedAt = new Date();
-  if (req.user.authProvider === 'google') req.user.authProvider = 'google_phone';
-  try { await req.user.save(); }
-  catch (e) { if (e.code === 11000) return fail(res, 409, 'PHONE_EXISTS', 'This mobile number is already registered to another account.'); throw e; }
-  res.json({ success: true, user: publicUser(req.user), message: 'Mobile number verified and linked to your account.' });
 };
 
 const purposeOf = req => (['login', 'register'].includes(req.body.purpose) ? req.body.purpose : 'login');
 exports.sendPhoneOtp = (req, res) => sendFor(purposeOf(req))(req, res);       // POST /auth/phone/send-otp   {phone,countryCode?,purpose,name?,email?}
 exports.verifyPhoneOtp = (req, res) => verifyFor(purposeOf(req))(req, res);   // POST /auth/phone/verify-otp {…, code}
-exports.sendLinkOtp = sendFor('link');                                          // POST /auth/phone/link/send-otp   (signed in)
-exports.verifyLinkOtp = verifyFor('link');                                      // POST /auth/phone/link/verify-otp (signed in)

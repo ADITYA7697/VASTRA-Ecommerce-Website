@@ -1,4 +1,4 @@
-/* VASTRA mobile-first auth: OTP signup, OTP login, mobile verification for existing accounts, optional Google.
+/* VASTRA mobile-first auth: OTP signup, OTP login, optional Google.
  * Sessions are HttpOnly cookies set by the API; nothing secret is stored in the browser (see js/script.js).
  * Configure only the PUBLIC Google Web Client ID below (never a client secret). */
 (() => {
@@ -9,16 +9,16 @@
   const V = () => window.VASTRA;           // exposed by script.js
   const message = (text, ok = false) => { const el = $('alternateAuthMessage'); if (el) { el.textContent = text; el.className = `form-message ${ok ? 'success' : 'error'}`; } };
 
-  const mode = () => $('mobileSignupForm') ? 'register' : $('otpLoginPanel') ? 'login' : $('phoneVerifyPanel') ? 'link' : null;
+  const mode = () => $('mobileSignupForm') ? 'register' : $('otpLoginPanel') ? 'login' : null;
   const numberInput = () => $('signupPhone') || $('phoneLoginNumber');
-  const endpoint = (m, step) => m === 'link' ? `/auth/phone/link/${step}-otp` : `/auth/phone/${step}-otp`;
+  const endpoint = (m, step) => `/auth/phone/${step}-otp`;
 
   function payload(m) {
     const base = { phone: numberInput().value.trim(), countryCode: $('otpCountry').value, purpose: m };
     if (m !== 'register') return base;
     const addr = { line1: $('signupAddress').value.trim(), city: $('signupCity').value.trim(), state: $('signupState').value.trim(), postalCode: $('signupPincode').value.trim() };
     return { ...base, name: $('signupName').value.trim(), email: $('signupEmail').value.trim(),
-      dateOfBirth: $('signupDob').value || undefined, gender: $('signupGender').value || undefined, ...(Object.values(addr).some(Boolean) ? { address: addr } : {}) };
+      gender: $('signupGender').value || undefined, ...(Object.values(addr).some(Boolean) ? { address: addr } : {}) };
   }
   function clientValidate(m) {
     if (m === 'register' && $('signupName').value.trim().length < 2) return 'Enter your full name.';
@@ -67,7 +67,6 @@
     button.disabled = true; message('Verifying OTP…', true);
     try {
       const data = await V().request(endpoint(m, 'verify'), { method: 'POST', body: JSON.stringify({ ...payload(m), code }) });
-      if (m === 'link') { message('Mobile number verified.', true); V().setAuth({ ...data, csrfToken: undefined }); setTimeout(() => location.reload(), 900); return; }
       if (data.user.role === 'admin') { await V().request('/auth/logout', { method: 'POST' }).catch(() => {}); V().clearAuth(); throw new Error('Please use Admin Login for administrator accounts.'); }
       V().setAuth(data); await V().migrateGuestCart();
       message(m === 'register' ? 'Account created. Redirecting…' : 'Login successful. Redirecting…', true);
@@ -98,17 +97,6 @@
     document.head.appendChild(script);
   }
 
-  /* Profile page: show verification state for the signed-in account (legacy email accounts can add a verified mobile). */
-  async function setupProfileVerification() {
-    const panel = $('phoneVerifyPanel'); if (!panel) return;
-    try {
-      const { user } = await V().request('/auth/me');
-      const status = $('profilePhoneStatus'), input = $('profilePhone');
-      if (user.phoneVerified) { panel.hidden = true; if (input) { input.value = user.phone; input.readOnly = true; } if (status) status.textContent = '✓ Verified'; }
-      else { panel.hidden = false; if (status) status.textContent = user.phone ? 'Not verified' : ''; }
-    } catch { /* script.js already shows the sign-in prompt */ }
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     const sel = $('otpCountry');
     if (sel) sel.innerHTML = COUNTRIES.map(([iso, label]) => `<option value="${iso}">${label}</option>`).join('');
@@ -119,6 +107,6 @@
     $('phoneLoginOtp')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); verifyOtp(); } });
     numberInput()?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); sendOtp(); } });
     $('mobileSignupForm')?.addEventListener('submit', e => { e.preventDefault(); ($('otpVerifyGroup').hidden ? sendOtp : verifyOtp)(); });
-    setupGoogle(); setupProfileVerification();
+    setupGoogle();
   });
 })();

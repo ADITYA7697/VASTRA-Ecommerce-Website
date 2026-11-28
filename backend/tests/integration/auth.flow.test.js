@@ -78,16 +78,6 @@ test("mobile OTP auth flow", { skip: !URI && "set MONGO_URI_TEST to run" }, asyn
     await User.create({ name: "Mail User", email: "m@example.com" });
     await assert.rejects(User.create({ name: "Mail Two", email: "m@example.com" }), e => e.code === 11000);
   });
-  await t.test("legacy email account can link a verified mobile; cannot steal another's", async () => {
-    jar.cookie = undefined; jar.csrf = undefined;
-    const bcrypt = require("bcryptjs");
-    await User.create({ name: "Legacy", email: "legacy@example.com", passwordHash: await bcrypt.hash("password123", 4) });
-    assert.equal((await call("POST", "/auth/login", { email: "legacy@example.com", password: "password123" })).status, 200);
-    assert.equal((await call("POST", "/auth/phone/link/send-otp", { phone })).json.code, "PHONE_EXISTS");
-    const p3 = "+919222222222";
-    assert.equal((await call("POST", "/auth/phone/link/send-otp", { phone: p3 })).status, 200);
-    assert.equal((await call("POST", "/auth/phone/link/verify-otp", { phone: p3, code: otpFor(p3) })).json.user.phoneVerified, true);
-  });
   await t.test("passwordless account logging in with email/password gets 401, not 500", async () => {
     assert.equal((await call("POST", "/auth/login", { email: "nobody@example.com", password: "whatever12" }, { cookie: false })).status, 401);
   });

@@ -19,19 +19,12 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
   let catalogReady = Promise.resolve();
   const request = async (path, options = {}) => {
     const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
-    const unsafe = !["GET", "HEAD", undefined].includes(options.method);
-    // Signed in but the CSRF token is missing from this browser (cleared storage, other login method):
-    // fetch a fresh one first, otherwise every cart +/- / add / delete is rejected with 403.
-    if (unsafe && !csrf() && token() && path !== "/auth/me") { try { await refreshCsrf(); } catch {} }
-    if (csrf() && unsafe) headers["X-CSRF-Token"] = csrf();
+    if (csrf() && !["GET", "HEAD", undefined].includes(options.method)) headers["X-CSRF-Token"] = csrf();
     let response;
     try { response = await fetch(`${API_BASE}${path}`, { ...options, headers, credentials: "include" }); }
     catch { throw Object.assign(new Error("Cannot reach the server. Check your connection and try again."), { network: true }); }
     let body = {};
     try { body = await response.json(); } catch {}
-    if (response.status === 403 && body.code === "CSRF" && !options._csrfRetried && token()) {
-      try { await refreshCsrf(); return request(path, { ...options, _csrfRetried: true }); } catch {}
-    }
     if (!response.ok) {
       const loginCall = /^\/auth\/(login|register|signup|phone\/(send|verify)-otp|forgot-password|reset-password|google)/.test(path);
       if (response.status === 401 && !loginCall && token()) { clearAuth(); sessionExpired(); }   // cookie expired/revoked
@@ -39,12 +32,6 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     }
     return body;
   };
-  async function refreshCsrf() {
-    const r = await fetch(`${API_BASE}/auth/me`, { credentials: "include", headers: { "Content-Type": "application/json" } });
-    const d = await r.json().catch(() => ({}));
-    if (!r.ok || !d.csrfToken) throw new Error("No session");
-    localStorage.setItem("vastraCsrf", d.csrfToken); if (d.user) localStorage.setItem("vastraUser", JSON.stringify(d.user));
-  }
   const notify = (message, error = false) => {
     let el = document.querySelector(".notification");
     if (el) el.remove();
@@ -154,11 +141,10 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
             id: i._id, productId: product._id || i.product, name,
             price: Number(product.price ?? localProduct?.price ?? 0),
             image: imageOf({ ...localProduct, ...product, name, image: product.image || localProduct?.image }),
-            quantity: Number(i.quantity || 1), size: i.size || "",
-            lineKey: String(i._id), max: Math.min(20, Number(product.stock ?? localProduct?.stock ?? 20))
+            quantity: Number(i.quantity || 1), size: i.size || ""
           };
         });
-      } catch (e) { if (e.status === 401) return []; /* request() already handled the expired session */ console.warn("Cart could not be loaded:", e.message); throw e; }
+      } catch (e) { if (/log in|token|account/i.test(e.message)) clearAuth(); }
     }
     return cartItems;
   }
@@ -176,35 +162,24 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
       try { await request("/cart/items", { method: "POST", body: JSON.stringify({ productId: p._id, quantity: 1, size: document.querySelector("[name=productSize]")?.value || "" }) }); notify("Added to your account cart ✓"); updateCartCount(); return; }
       catch (e) { notify(e.message, true); return; }
     }
-    const chosenSize = document.querySelector("[name=productSize]")?.value || "";
-    const old = cartItems.find(i => String(i.id) === String(id) && (i.size || "") === chosenSize);
-    const limit = Math.min(20, Number.isFinite(Number(p.stock)) && p.stock !== undefined ? Number(p.stock) : 20);
-    if (old) { if (old.quantity >= limit) return notify(`Only ${limit} available.`, true); old.quantity = Number(old.quantity) + 1; }
-    else cartItems.push({ id, name: p.name, price: Number(p.price), image: imageOf(p), quantity: 1, size: chosenSize });
+    const old = cartItems.find(i => String(i.id) === String(id));
+    if (old) old.quantity = Math.min(20, Number(old.quantity) + 1);
+    else cartItems.push({ id, name: p.name, price: Number(p.price), image: imageOf(p), quantity: 1, size: document.querySelector("[name=productSize]")?.value || "" });
     localCartSave(); notify("Added to cart ✓"); updateCartCount(); renderCart();
   }
   async function updateCartCount() {
     const el = $("cartCount"); if (!el) return;
-    try { const items = await getCartData(); el.textContent = items.reduce((s, i) => s + Number(i.quantity || 0), 0); }
-    catch { /* keep the previous number; the cart page shows the error */ }
+    const items = await getCartData();
+    el.textContent = items.reduce((s, i) => s + Number(i.quantity || 0), 0);
   }
   async function renderCart() {
     const container = $("cartItems"); if (!container) return;
-    let items;
-    try { items = await getCartData(); }
-    catch (e) { container.innerHTML = `<div class="empty-cart"><h2>Could not load your cart</h2><p>${safe(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button></div>`; return; }
-    items = items.map(i => {
-      if (i.lineKey) return i;
-      const prod = catalog.find(x => String(getId(x)) === String(i.id));
-      const stock = prod && prod.stock !== undefined ? Number(prod.stock) : 20;
-      return { ...i, lineKey: `${i.id}|${i.size || ""}`, max: Math.max(1, Math.min(20, stock)) };
-    });
-    if (!token()) cartItems = items;   // `cartItems` is the GUEST cart; never overwrite it with the account cart
+    const items = await getCartData(); cartItems = items;
     if (!items.length) { container.innerHTML = `<div class="empty-cart"><div class="empty-cart-icon">🛒</div><h2>Your cart is empty</h2><p>Find something you love.</p><a href="products.html" class="btn">Start Shopping</a></div>`; updateTotals(0); syncCheckoutButton(); return; }
     container.innerHTML = items.map(i => {
       const product = catalog.find(p => String(getId(p)) === String(i.productId || i.id));
       const img = normalizeImage(i.image) || (product ? imageOf(product) : localImageFor({name:i.name})) || PLACEHOLDER_IMAGE;
-      return `<article class="cart-product"><img src="${safe(img)}" data-fallback="${safe(localImageFor({name:i.name}))}" alt="${safe(i.name)}" loading="lazy" onerror="${imageErrorHandler}"><div class="cart-product-info"><h3>${safe(i.name)}</h3><p>₹${money(i.price)} ${i.size?`· Size ${safe(i.size)}`:""}</p></div><div class="quantity"><button type="button" data-cart-action="minus" data-id="${safe(i.lineKey)}" data-qty="${i.quantity}" aria-label="Decrease quantity">−</button><span>${i.quantity}</span><button type="button" data-cart-action="plus" data-id="${safe(i.lineKey)}" data-qty="${i.quantity}" data-max="${safe(i.max)}" ${i.quantity>=i.max?'disabled title="Maximum available quantity"':''} aria-label="Increase quantity">+</button></div><strong class="cart-price">₹${money(i.price*i.quantity)}</strong><button class="remove-btn" data-cart-action="remove" data-id="${safe(i.lineKey)}" data-qty="${i.quantity}" aria-label="Remove">×</button></article>`;
+      return `<article class="cart-product"><img src="${safe(img)}" data-fallback="${safe(localImageFor({name:i.name}))}" alt="${safe(i.name)}" loading="lazy" onerror="${imageErrorHandler}"><div class="cart-product-info"><h3>${safe(i.name)}</h3><p>₹${money(i.price)} ${i.size?`· Size ${safe(i.size)}`:""}</p></div><div class="quantity"><button data-cart-action="minus" data-id="${safe(i.id)}" aria-label="Decrease quantity">−</button><span>${i.quantity}</span><button data-cart-action="plus" data-id="${safe(i.id)}" aria-label="Increase quantity">+</button></div><strong class="cart-price">₹${money(i.price*i.quantity)}</strong><button class="remove-btn" data-cart-action="remove" data-id="${safe(i.id)}" aria-label="Remove">×</button></article>`;
     }).join("");
     updateTotals(items.reduce((s,i)=>s+Number(i.price)*Number(i.quantity),0)); syncCheckoutButton();
   }
@@ -215,44 +190,25 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     b.textContent = guest ? "Login to Proceed to Checkout" : "Proceed to Checkout";
     b.classList.toggle("is-locked", guest); b.setAttribute("aria-disabled", String(guest));
   }
-  function updateTotals(subtotal) {
-    const shipping = subtotal > 0 && subtotal < 999 ? 79 : 0;   // same rule the server uses at checkout
-    if ($("subtotal")) $("subtotal").textContent = money(subtotal);
-    if ($("cartShipping")) $("cartShipping").textContent = shipping ? `₹${money(shipping)}` : "Free";
-    if ($("total")) $("total").textContent = money(subtotal + shipping);
-    const hint = $("cartShippingHint");
-    if (hint) hint.textContent = subtotal > 0 && shipping ? `Add ₹${money(999 - subtotal)} more for free delivery.` : "";
-  }
-  let cartBusy = false;
-  async function cartAction(action, key, domQty, domMax) {
-    if (cartBusy) return;                       // ignore clicks while the previous change is still being saved
-    cartBusy = true;
-    document.querySelectorAll("[data-cart-action]").forEach(b => { b.disabled = true; });
-    try {
-      if (token()) {
-        const qty = Number(domQty) || 1;
-        const goneIsFine = e => e.status === 404;   // already removed (double click / other tab)
-        try {
-          if (action === "remove" || (action === "minus" && qty <= 1)) await request(`/cart/items/${encodeURIComponent(key)}`, { method: "DELETE" });
-          else if (action === "plus") {
-            if (domMax && qty >= Number(domMax)) notify(`Only ${domMax} available.`, true);
-            else await request(`/cart/items/${encodeURIComponent(key)}`, { method: "PATCH", body: JSON.stringify({ quantity: Math.min(20, qty + 1) }) });
-          }
-          else if (action === "minus") await request(`/cart/items/${encodeURIComponent(key)}`, { method: "PATCH", body: JSON.stringify({ quantity: qty - 1 }) });
-        } catch (e) { if (!goneIsFine(e)) notify(e.message, true); }
-      } else {
-        const keyOf = i => `${i.id}|${i.size || ""}`;
-        const item = cartItems.find(i => keyOf(i) === String(key));
-        if (action === "remove") cartItems = cartItems.filter(i => keyOf(i) !== String(key));
-        else if (item && action === "plus") {
-          const max = Number(domMax) || 20;
-          if (item.quantity >= max) notify(`Only ${max} available.`, true); else item.quantity = Number(item.quantity) + 1;
+  function updateTotals(total) { ["subtotal","total"].forEach(id => { if ($(id)) $(id).textContent = money(total); }); }
+  async function cartAction(action, id) {
+    if (token()) {
+      try {
+        const data = await request("/cart");
+        const item = (data.cart?.items || []).find(i => String(i._id) === String(id));
+        if (action === "remove" && item) await request(`/cart/items/${id}`, { method: "DELETE" });
+        else if (item && action === "plus") await request(`/cart/items/${id}`, { method: "PATCH", body: JSON.stringify({ quantity: Math.min(20, item.quantity + 1) }) });
+        else if (item && action === "minus") {
+          if (item.quantity <= 1) await request(`/cart/items/${id}`, { method: "DELETE" });
+          else await request(`/cart/items/${id}`, { method: "PATCH", body: JSON.stringify({ quantity: item.quantity - 1 }) });
         }
-        else if (item && action === "minus") { if (item.quantity <= 1) cartItems = cartItems.filter(i => i !== item); else item.quantity = Number(item.quantity) - 1; }
-        localCartSave();
-      }
-    } finally {
-      cartBusy = false;
+      } catch (e) { notify(e.message, true); }
+    } else {
+      const item = cartItems.find(i => String(i.id) === String(id));
+      if (action === "remove") cartItems = cartItems.filter(i => String(i.id) !== String(id));
+      else if (item && action === "plus") item.quantity = Math.min(20, item.quantity + 1);
+      else if (item && action === "minus") { if (item.quantity <= 1) cartItems = cartItems.filter(i => i !== item); else item.quantity--; }
+      localCartSave();
     }
     await renderCart(); await updateCartCount();
   }
@@ -326,20 +282,9 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
   }
   /** Re-validates the cookie session on page load (refresh keeps you signed in; expiry is detected here). */
   async function syncSession() {
-    // Pages that need the account probe the server even when this browser has lost its "logged in" flag
-    // (cleared storage, another tab): the HttpOnly cookie may still be valid, so the user is NOT asked to log in again.
-    const needsAccount = /(profile|orders|checkout|wishlist|cart|admin)(\.html)?$/.test(location.pathname);
-    if (!token() && !needsAccount) return;
-    try {
-      const res = await fetch(`${API_BASE}/auth/me`, { credentials: "include" });
-      const d = await res.json().catch(() => ({}));
-      if (res.ok && d.user) {
-        localStorage.setItem("vastraUser", JSON.stringify(d.user)); localStorage.setItem("vastraLoggedIn", "true");
-        if (d.csrfToken) localStorage.setItem("vastraCsrf", d.csrfToken);
-        document.querySelectorAll('.nav a[href="login.html"],.nav a[href="signup.html"]').forEach(a => { a.style.display = "none"; });
-      } else if (res.status === 401) clearAuth();
-      // any other status (5xx, offline): keep the user signed in locally and let the next request decide
-    } catch { /* offline: keep local state */ }
+    if (!token()) return;
+    try { const d = await request("/auth/me"); localStorage.setItem("vastraUser", JSON.stringify(d.user)); if (d.csrfToken) localStorage.setItem("vastraCsrf", d.csrfToken); }
+    catch (e) { if (e.status === 401) { clearAuth(); } }
   }
   async function migrateGuestCart() {
     const guest = read("vastraGuestCart", []);
@@ -384,11 +329,25 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
   async function setupCheckout() {
     const form=$("checkoutForm");if(!form)return;
     if(!token()){sessionStorage.setItem("vastraReturnTo","checkout.html");location.href="login.html";return;}
-    try {const data=await request("/auth/me");const u=data.user;const a=u.address||{};
+    let profileAddressMissing=false;   // true -> the address typed here is saved to the profile after the order
+    try {const data=await request("/auth/me");const u=data.user;const a=u.address||{};profileAddressMissing=!["line1","city","state","postalCode"].every(k=>a[k]);
       const map={checkoutName:u.name,checkoutEmail:u.email,checkoutPhone:u.phone,checkoutAddress:a.line1,checkoutCity:a.city,checkoutState:a.state,checkoutPincode:a.postalCode};
       Object.entries(map).forEach(([id,val])=>{if($(id)&&!$(id).value)$(id).value=val||"";});
+      if(profileAddressMissing){   // nothing saved in the profile yet: reuse the address from the last order instead of asking again
+        const last=((await request("/orders/my-orders")).orders||[])[0],s=last&&last.shippingAddress;
+        if(s)Object.entries({checkoutAddress:s.line1,checkoutCity:s.city,checkoutState:s.state,checkoutPincode:s.postalCode}).forEach(([id,val])=>{if($(id)&&!$(id).value)$(id).value=val||"";});
+      }
     } catch {}
-    let items;try{items=await getCartData();}catch(e){notify(e.message,true);return;}const box=$("checkoutItems");
+    {   // Saved address on file -> show it as a summary (Change to edit). Form fields stay for anyone with details still missing.
+      const fields=form.querySelector(".checkout-fields"),val=id=>($(id)?.value||"").trim();
+      const complete=["checkoutName","checkoutPhone","checkoutAddress","checkoutCity","checkoutState"].every(id=>val(id))&&/^\d{6}$/.test(val("checkoutPincode"));
+      if(fields&&complete){
+        fields.hidden=true;const card=document.createElement("div");card.className="saved-address";
+        card.innerHTML=`<div><strong>${safe(val("checkoutName"))} · ${safe(val("checkoutPhone"))}</strong><p>${safe(val("checkoutAddress"))}, ${safe(val("checkoutCity"))}, ${safe(val("checkoutState"))} – ${safe(val("checkoutPincode"))}</p></div><button type="button" class="link-btn">Change</button>`;
+        fields.before(card);card.querySelector("button").addEventListener("click",()=>{fields.hidden=false;card.remove();});
+      }
+    }
+    const items=await getCartData();const box=$("checkoutItems");
     if (!items.length) { if(box)box.innerHTML=`<div class="empty-products"><p>Your cart is empty.</p><a class="btn" href="products.html">Continue shopping</a></div>`; const submit=$("checkoutForm")?.querySelector('[type="submit"]'); if(submit)submit.disabled=true; return; }
     if(box)box.innerHTML=items.map(i=>`<div class="checkout-line"><img class="checkout-line-image" data-fallback="${safe(localImageFor({name:i.name}))}" src="${safe(normalizeImage(i.image)||localImageFor({name:i.name})||PLACEHOLDER_IMAGE)}" alt="${safe(i.name)}" onerror="${imageErrorHandler}"><div><strong>${safe(i.name)}</strong><span>Qty ${i.quantity}</span></div><strong>₹${money(i.price*i.quantity)}</strong></div>`).join("");
     const subtotal=items.reduce((s,i)=>s+i.price*i.quantity,0), shipping=subtotal>=999?0:79; let activeCoupon="", activeDiscount=0;
@@ -418,13 +377,15 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
           const created=await request("/payments/razorpay/order",{method:"POST",body:JSON.stringify({shippingAddress:shippingAddress(),couponCode:activeCoupon})});
           data=await new Promise((resolve,reject)=>{let settled=false;const finish=(fn,v)=>{if(settled)return;settled=true;fn(v);};const checkout=new window.Razorpay({key:created.keyId,amount:created.amount,currency:created.currency,order_id:created.razorpayOrderId,name:"VASTRA",description:"Fashion order",prefill:{name:$("checkoutName").value.trim(),email:$("checkoutEmail").value.trim(),contact:$("checkoutPhone").value.trim()},theme:{color:"#171717"},handler:async response=>{try{const verified=await request("/payments/razorpay/verify",{method:"POST",body:JSON.stringify({...response,shippingAddress:shippingAddress()})});finish(resolve,verified);}catch(err){finish(reject,err);}},modal:{ondismiss:()=>finish(reject,new Error("Payment window closed. No order was placed."))}});checkout.on("payment.failed",()=>finish(reject,new Error("Payment failed. You can retry or choose Cash on Delivery.")));checkout.open();});
         } else { data=await request("/orders",{method:"POST",body:JSON.stringify({paymentMethod:"cod",shippingAddress:shippingAddress(),couponCode:activeCoupon})}); }
+        if(profileAddressMissing){const s=shippingAddress();try{await request("/auth/profile",{method:"PUT",body:JSON.stringify({address:{line1:s.line1,city:s.city,state:s.state,postalCode:s.postalCode,country:"India"}})});}catch{}}   // best effort: never blocks the order
         sessionStorage.setItem("vastraLastOrder",JSON.stringify(data.order));location.href=`order-success.html?order=${encodeURIComponent(data.order._id)}`;
       } catch(err){notify(err.message,true);btn.disabled=false;}});
   }
   async function renderOrders() {
     const box=$("ordersList");if(!box)return;
     if(!token()){box.innerHTML=`<div class="empty-products"><h2>Login to view your orders</h2><a class="btn" href="login.html">Customer Login</a></div>`;return;}
-    try{const data=await request("/orders/my-orders");const orders=data.orders||[];box.innerHTML=orders.length?orders.map(o=>{const rr=o.returnRequest||{};const deliveredAt=o.deliveredAt||o.updatedAt||o.createdAt;const returnEligible=o.status==="delivered"&&((Date.now()-new Date(deliveredAt).getTime())/86400000)<=7&&!rr.requested;return `<article class="order-card"><div class="order-card-top"><div><span class="order-id">Order #${safe(String(o._id).slice(-10).toUpperCase())}</span><h3>${(o.items||[]).length} item(s) · ₹${money(o.total)}</h3><small>Placed: ${new Date(o.createdAt).toLocaleString("en-IN")}</small></div><span class="order-status">${safe(o.status)}</span></div><div class="order-card-bottom"><span>Payment: ${safe(o.paymentMethod).toUpperCase()} · ${safe(o.paymentStatus||"pending")}</span><a class="btn secondary-btn" href="order-success.html?order=${encodeURIComponent(o._id)}">View details</a></div>${o.status==="delivered"?`<div class="return-panel"><strong>7-day return policy</strong><p>${rr.requested?`Return status: ${safe(rr.status||"requested").replace("_"," ")}`:returnEligible?"Eligible for return within 7 days of delivery.":"The 7-day return window has ended."}</p>${returnEligible?`<form class="return-form" data-return-order="${safe(o._id)}"><label>Return reason<select name="reason" required><option value="">Choose a reason</option><option value="wrong_item">Wrong item received</option><option value="damaged_item">Damaged item</option><option value="size_issue">Size/fit issue</option><option value="not_as_described">Not as described</option><option value="other">Other</option></select></label><label>Additional details (optional)<textarea name="note" maxlength="500" rows="2" placeholder="Tell us a little more"></textarea></label><button class="btn" type="submit">Request Return</button></form>`:""}</div>`:(o.status!=="cancelled"?`<p class="return-note">↩ 7-day easy returns after delivery</p>`:"")}</article>`}).join(""):`<div class="empty-products"><h2>No orders yet</h2><p>Your orders will appear here after checkout.</p><a class="btn" href="products.html">Start shopping</a></div>`;
+    try{const data=await request("/orders/my-orders");const orders=data.orders||[];const cancelReasons=[["changed_mind","Changed my mind"],["ordered_by_mistake","Ordered by mistake"],["found_better_price","Found a better price"],["delivery_too_slow","Delivery is taking too long"],["wrong_address","Wrong address / details"],["payment_issue","Payment issue"],["other","Other"]];box.innerHTML=orders.length?orders.map(o=>{const rr=o.returnRequest||{};const deliveredAt=o.deliveredAt||o.updatedAt||o.createdAt;const cr=o.cancellation||{};const cancellable=["placed","confirmed","processing"].includes(o.status);const online=o.paymentMethod==="razorpay";const cancelUi=cancellable?`<div class="cancel-panel"><details><summary>Cancel this order</summary><form class="return-form cancel-form" data-cancel-order="${safe(o._id)}"><label>Reason for cancellation<select name="reason" required><option value="">Choose a reason</option>${cancelReasons.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></label><label>Additional details (optional)<textarea name="note" maxlength="500" rows="2" placeholder="Tell us a little more"></textarea></label><button class="btn danger-btn" type="submit">Confirm Cancellation</button></form><p class="cancel-note">${online?"Free cancellation until your order ships. You will get a full refund to your original payment method within 5–7 business days.":"Free cancellation until your order ships. Nothing is charged for Cash on Delivery orders."}</p></details></div>`:o.status==="cancelled"?`<div class="cancel-panel cancelled"><strong>Order cancelled</strong><p>${cr.cancelledAt?`${cr.cancelledBy==="admin"?"Cancelled by VASTRA":"Cancelled by you"} on ${new Date(cr.cancelledAt).toLocaleDateString("en-IN")}`:"This order was cancelled."}${(cancelReasons.find(x=>x[0]===cr.reason)||[])[1]&&cr.cancelledBy!=="admin"?` · Reason: ${(cancelReasons.find(x=>x[0]===cr.reason))[1]}`:""}</p><p>${online?(o.paymentStatus==="refunded"?`Refund of ₹${money(o.total)} has been initiated to your original payment method. It can take 5–7 business days to show up.`:`Your refund of ₹${money(o.total)} is being processed and will reach your original payment method within 5–7 business days. Contact Support if it takes longer.`):"No payment was collected, so no refund is needed."}</p></div>`:"";const returnEligible=o.status==="delivered"&&((Date.now()-new Date(deliveredAt).getTime())/86400000)<=7&&!rr.requested;return `<article class="order-card"><div class="order-card-top"><div><span class="order-id">Order #${safe(String(o._id).slice(-10).toUpperCase())}</span><h3>${(o.items||[]).length} item(s) · ₹${money(o.total)}</h3><small>Placed: ${new Date(o.createdAt).toLocaleString("en-IN")}</small></div><span class="order-status" data-status="${safe(o.status)}">${safe(o.status)}</span></div><div class="order-card-bottom"><span>Payment: ${safe(o.paymentMethod).toUpperCase()} · ${o.status==="cancelled"&&o.paymentMethod!=="razorpay"?"not charged":safe(o.paymentStatus||"pending")}</span><a class="btn secondary-btn" href="order-success.html?order=${encodeURIComponent(o._id)}">View details</a></div>${o.status==="delivered"?`<div class="return-panel"><strong>7-day return policy</strong><p>${rr.requested?`Return status: ${safe(rr.status||"requested").replace("_"," ")}`:returnEligible?"Eligible for return within 7 days of delivery.":"The 7-day return window has ended."}</p>${returnEligible?`<form class="return-form" data-return-order="${safe(o._id)}"><label>Return reason<select name="reason" required><option value="">Choose a reason</option><option value="wrong_item">Wrong item received</option><option value="damaged_item">Damaged item</option><option value="size_issue">Size/fit issue</option><option value="not_as_described">Not as described</option><option value="other">Other</option></select></label><label>Additional details (optional)<textarea name="note" maxlength="500" rows="2" placeholder="Tell us a little more"></textarea></label><button class="btn" type="submit">Request Return</button></form>`:""}</div>`:(o.status!=="cancelled"?`<p class="return-note">↩ 7-day easy returns after delivery</p>`:"")}${cancelUi}</article>`}).join(""):`<div class="empty-products"><h2>No orders yet</h2><p>Your orders will appear here after checkout.</p><a class="btn" href="products.html">Start shopping</a></div>`;
+      box.querySelectorAll("[data-cancel-order]").forEach(form=>form.addEventListener("submit",async e=>{e.preventDefault();if(!confirm("Cancel this order? This cannot be undone."))return;const btn=form.querySelector('button[type="submit"]');btn.disabled=true;try{const fd=new FormData(form);const result=await request(`/orders/${encodeURIComponent(form.dataset.cancelOrder)}/cancel`,{method:"POST",body:JSON.stringify({reason:fd.get("reason"),note:fd.get("note")})});notify(result.message||"Order cancelled");await renderOrders();}catch(err){notify(err.message,true);btn.disabled=false;if(err.status===400||err.status===409)await renderOrders();}}));
       box.querySelectorAll("[data-return-order]").forEach(form=>form.addEventListener("submit",async e=>{e.preventDefault();const btn=form.querySelector('button[type="submit"]');btn.disabled=true;try{const fd=new FormData(form);const result=await request(`/orders/${encodeURIComponent(form.dataset.returnOrder)}/return`,{method:"POST",body:JSON.stringify({reason:fd.get("reason"),note:fd.get("note")})});notify(result.message||"Return request submitted");await renderOrders();}catch(err){notify(err.message,true);btn.disabled=false;}}));}
     catch(e){box.innerHTML=`<p class="form-message error">${safe(e.message)}</p>`;}
   }
@@ -434,7 +395,7 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     const id=new URLSearchParams(location.search).get("order");
     if(id&&token()){try{const d=await request(`/orders/${encodeURIComponent(id)}`);order=d.order;}catch{}}
     if(!order){box.innerHTML=`<h2>Order confirmation not found</h2><a class="btn" href="products.html">Back to shop</a>`;return;}
-    box.innerHTML=`<div class="success-icon">✓</div><p class="eyebrow">ORDER CONFIRMED</p><h1>Thank you!</h1><p>Your order <strong>${safe(order._id||order.id)}</strong> has been placed.</p><div class="success-summary"><div><span>Total</span><strong>₹${money(order.total)}</strong></div><div><span>Payment</span><strong>${safe(order.paymentMethod)==="razorpay"?"Online payment":"Cash on Delivery"}</strong></div><div><span>Status</span><strong>${safe(order.status||"confirmed")}</strong></div></div><div class="success-actions"><a class="btn" href="orders.html">View My Orders</a><a class="btn secondary-btn" href="products.html">Continue Shopping</a></div>`;
+    const cancelled=order.status==="cancelled";box.innerHTML=`<div class="success-icon${cancelled?" cancelled":""}">${cancelled?"✕":"✓"}</div><p class="eyebrow">${cancelled?"ORDER CANCELLED":"ORDER CONFIRMED"}</p><h1>${cancelled?"Order cancelled":"Thank you!"}</h1><p>Your order <strong>${safe(order._id||order.id)}</strong> ${cancelled?`has been cancelled.${order.paymentMethod==="razorpay"?" Refund details are on the My Orders page.":""}`:"has been placed."}</p><div class="success-summary"><div><span>Total</span><strong>₹${money(order.total)}</strong></div><div><span>Payment</span><strong>${safe(order.paymentMethod)==="razorpay"?"Online payment":"Cash on Delivery"}</strong></div><div><span>Status</span><strong>${safe(order.status||"confirmed")}</strong></div></div><div class="success-actions"><a class="btn" href="orders.html">View My Orders</a><a class="btn secondary-btn" href="products.html">Continue Shopping</a></div>`;
   }
   // Fills the dashboard numbers and the "Saved for later" / "Recent orders" previews on profile.html.
   async function fillProfileActivity(u) {
@@ -465,19 +426,12 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     try {
       const data=await request("/auth/me");const u=data.user,a=u.address||{};
       if(guest)guest.style.display="none";content.style.display="block";
-      const values={profileName:u.name,profileEmail:u.email,profilePhone:u.phone,profileAddress:a.line1,profileCity:a.city,profileState:a.state,profilePincode:a.postalCode,profileDob:u.dateOfBirth?String(u.dateOfBirth).slice(0,10):"",profileGender:u.gender||""};
+      const values={profileName:u.name,profileEmail:u.email,profilePhone:u.phone,profileAddress:a.line1,profileCity:a.city,profileState:a.state,profilePincode:a.postalCode,profileGender:u.gender||""};
       Object.entries(values).forEach(([id,v])=>{if($(id))$(id).value=v||"";});
       [["profileHeaderName",u.name],["profileHeaderEmail",u.email],["summaryName",u.name],["summaryEmail",u.email],["profileWishlistQuickCount",(u.wishlist||[]).length]].forEach(([id,v])=>{if($(id))$(id).textContent=v??"";});
       fillProfileActivity(u);const initials=(u.name||"V").split(/\s+/).map(x=>x[0]).join("").slice(0,2).toUpperCase();["accountHeroAvatar","summaryAvatar","heroAvatar"].forEach(id=>{if($(id))$(id).textContent=initials;});
-      const form=$("profileForm");if(form&&!form.dataset.bound){form.dataset.bound="1";form.addEventListener("submit",async e=>{e.preventDefault();try{const result=await request("/auth/profile",{method:"PUT",body:JSON.stringify({name:$("profileName").value.trim(),gender:$("profileGender")?.value||"",dateOfBirth:$("profileDob")?.value||"",phone:$("profilePhone")?.value.trim()||"",address:{line1:$("profileAddress")?.value.trim()||"",city:$("profileCity")?.value.trim()||"",state:$("profileState")?.value.trim()||"",postalCode:$("profilePincode")?.value.trim()||"",country:"India"}})});localStorage.setItem("vastraUser",JSON.stringify(result.user));if($("profileMessage"))$("profileMessage").textContent="Profile saved successfully.";notify("Profile updated");}catch(err){if($("profileMessage"))$("profileMessage").textContent=err.message;}});}
-    } catch(e){
-      if(e.status===401||!token()){if(guest)guest.style.display="grid";content.style.display="none";return;}
-      // Server hiccup / offline: do NOT pretend the user is logged out.
-      if(guest)guest.style.display="none";content.style.display="none";
-      const main=content.parentElement;let box=$("profileLoadError");
-      if(!box){box=document.createElement("section");box.id="profileLoadError";box.className="panel-card";box.style.cssText="padding:32px;text-align:center";main.appendChild(box);}
-      box.innerHTML=`<h2>We could not load your account</h2><p>${safe(e.message)}</p><button class="btn" onclick="location.reload()">Try again</button>`;
-    }
+      const form=$("profileForm");if(form&&!form.dataset.bound){form.dataset.bound="1";form.addEventListener("submit",async e=>{e.preventDefault();try{const result=await request("/auth/profile",{method:"PUT",body:JSON.stringify({name:$("profileName").value.trim(),gender:$("profileGender")?.value||"",address:{line1:$("profileAddress")?.value.trim()||"",city:$("profileCity")?.value.trim()||"",state:$("profileState")?.value.trim()||"",postalCode:$("profilePincode")?.value.trim()||"",country:"India"}})});localStorage.setItem("vastraUser",JSON.stringify(result.user));if($("profileMessage"))$("profileMessage").textContent="Profile saved successfully.";notify("Profile updated");}catch(err){if($("profileMessage"))$("profileMessage").textContent=err.message;}});}
+    } catch(e){if(guest)guest.style.display="grid";content.style.display="none";notify("Please sign in again: "+e.message,true);}
   }
   async function loadAdmin() {
     const root=document.querySelector(".dashboard-page");if(!root)return;
@@ -494,12 +448,12 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
         const od=await request("/orders/admin/all");
         if($("adminOrderCount"))$("adminOrderCount").textContent=od.orders.length;
         const orderBox=$("adminOrders");
-        if(orderBox)orderBox.innerHTML=(od.orders||[]).slice(0,12).map(o=>`<article class="admin-user-row"><div><strong>Order #${safe(String(o._id).slice(-8).toUpperCase())} · ₹${money(o.total)}</strong><small>${safe(o.user?.name||"Customer")} · ${safe(o.user?.email||o.user?.phone||"")} · ${new Date(o.createdAt).toLocaleDateString("en-IN")}</small><small>${o.paymentMethod==="razorpay"?"Online":"COD"} · ${safe(o.paymentStatus||"pending")}${o.couponCode?` · Coupon ${safe(o.couponCode)}`:""}</small></div><select data-order-status="${safe(o._id)}" aria-label="Order status">${["placed","confirmed","processing","shipped","delivered","cancelled"].map(st=>`<option value="${st}" ${o.status===st?"selected":""} ${st==="placed"?"disabled":""}>${st}</option>`).join("")}</select></article>`).join("")||`<p class="hint">No orders yet.</p>`;
+        if(orderBox)orderBox.innerHTML=(od.orders||[]).slice(0,12).map(o=>`<article class="admin-user-row"><div><strong>Order #${safe(String(o._id).slice(-8).toUpperCase())} · ₹${money(o.total)}</strong><small>${safe(o.user?.name||"Customer")} · ${safe(o.user?.email||o.user?.phone||"")} · ${new Date(o.createdAt).toLocaleDateString("en-IN")}</small><small>${o.paymentMethod==="razorpay"?"Online":"COD"} · ${safe(o.paymentStatus||"pending")}${o.couponCode?` · Coupon ${safe(o.couponCode)}`:""}${o.cancellation?.refundStatus==="pending"?" · ⚠ Refund pending – process manually in Razorpay":""}</small></div><select data-order-status="${safe(o._id)}" aria-label="Order status">${["placed","confirmed","processing","shipped","delivered","cancelled"].map(st=>`<option value="${st}" ${o.status===st?"selected":""} ${st==="placed"?"disabled":""}>${st}</option>`).join("")}</select></article>`).join("")||`<p class="hint">No orders yet.</p>`;
         const retBox=$("adminReturns");
         if(retBox){const rl=(od.orders||[]).filter(o=>o.returnRequest&&o.returnRequest.requested);
           retBox.innerHTML=rl.map(o=>{const rr=o.returnRequest;return `<article class="admin-user-row"><div><strong>Order #${safe(String(o._id).slice(-8).toUpperCase())} · ₹${money(o.total)}</strong><small>${safe(String(rr.reason||"").replace(/_/g," "))}${rr.note?` — ${safe(rr.note)}`:""}</small><small>${safe(o.user?.name||"Customer")} · ${o.paymentMethod==="razorpay"?"Paid online":"COD"} · requested ${rr.requestedAt?new Date(rr.requestedAt).toLocaleDateString("en-IN"):""}</small></div><select data-return-status="${safe(o._id)}" aria-label="Return status">${["requested","approved","rejected","completed"].map(st=>`<option value="${st}" ${rr.status===st?"selected":""} ${st==="requested"?"disabled":""}>${st}</option>`).join("")}</select></article>`;}).join("")||`<p class="hint">No return requests.</p>`;
           retBox.querySelectorAll("[data-return-status]").forEach(sel=>sel.addEventListener("change",async()=>{try{await request(`/orders/admin/${sel.dataset.returnStatus}/return`,{method:"PATCH",body:JSON.stringify({status:sel.value})});notify("Return request updated");loadAdmin();}catch(err){notify(err.message,true);loadAdmin();}}));}
-        orderBox?.querySelectorAll("[data-order-status]").forEach(sel=>sel.addEventListener("change",async()=>{try{await request(`/orders/admin/${sel.dataset.orderStatus}/status`,{method:"PATCH",body:JSON.stringify({status:sel.value})});notify("Order status updated");}catch(err){notify(err.message,true);loadAdmin();}}));
+        orderBox?.querySelectorAll("[data-order-status]").forEach(sel=>sel.addEventListener("change",async()=>{if(sel.value==="cancelled"&&!confirm("Cancel this order? Stock will be restored and any online payment refunded. This cannot be undone.")){loadAdmin();return;}try{await request(`/orders/admin/${sel.dataset.orderStatus}/status`,{method:"PATCH",body:JSON.stringify({status:sel.value})});notify("Order status updated");}catch(err){notify(err.message,true);loadAdmin();}}));
       } catch {}
       try {
         const td=await request("/support/admin/all"); const tickets=$("adminTickets");
@@ -518,7 +472,7 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     document.addEventListener("click",e=>{
       const add=e.target.closest(".add-cart");if(add){e.preventDefault();addToCart(add.dataset.id);}
       const wish=e.target.closest(".wishlist");if(wish){e.preventDefault();toggleWishlist(wish.dataset.productId||wish.dataset.id);}
-      const action=e.target.closest("[data-cart-action]");if(action&&!action.disabled)cartAction(action.dataset.cartAction,action.dataset.id,action.dataset.qty,action.dataset.max);
+      const action=e.target.closest("[data-cart-action]");if(action)cartAction(action.dataset.cartAction,action.dataset.id);
       const filter=e.target.closest(".filter-btn");if(filter){document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b===filter));renderProducts();}
     });
     $("searchInput")?.addEventListener("input",renderProducts);
@@ -540,17 +494,15 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
       if (requestedButton) { document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === requestedButton)); }
     }
     if(token())document.querySelectorAll('.nav a[href="login.html"],.nav a[href="signup.html"]').forEach(a=>{a.style.display="none";});
-    setupEvents();setupLogin();setupSignup();setupAdminLogin();setupPasswordReset();
-    const sessionReady=syncSession();
-    catalogReady=sessionReady.then(loadCatalog);   // cart count / wishlist need to know whether we are signed in
-    sessionReady.then(()=>{renderCart();renderProfile();renderOrders();renderSuccess();setupCheckout();loadAdmin();});
+    setupEvents();setupLogin();setupSignup();setupAdminLogin();setupPasswordReset();catalogReady=loadCatalog();syncSession();
+    renderCart();renderProfile();renderOrders();renderSuccess();setupCheckout();loadAdmin();
+    if($("cartCount"))updateCartCount();
   }
   window.checkout=async function(){
     const button = document.querySelector(".checkout-btn");
     if (button) { button.disabled = true; button.textContent = "Checking cart…"; }
     try {
-      let items;
-      try { items = await getCartData(); } catch (e) { notify(e.message, true); return; }
+      const items = await getCartData();
       if (!items.length) { notify("Your cart is empty. Add a product before checkout.", true); return; }
       if (!token()) {
         sessionStorage.setItem("vastraReturnTo", "checkout.html");

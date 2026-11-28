@@ -25,20 +25,16 @@ app.use(helmet({
 }));
 
 if (process.env.TRUST_PROXY) app.set("trust proxy", /^\d+$/.test(process.env.TRUST_PROXY) ? Number(process.env.TRUST_PROXY) : process.env.TRUST_PROXY); // set behind a reverse proxy so rate limits see real client IPs
-else if (process.env.NODE_ENV === "production") app.set("trust proxy", 1); // Render/Railway/Heroku style hosts always sit behind one proxy
 const origins = require("./config/origins").list();
-app.use((req, res, next) => cors({
+app.use(cors({
   origin(origin, callback) {
     if (!origin || origins.includes(origin)) return callback(null, true);
-    // The storefront is served by this same server, so a request coming from our own host is always allowed
-    // (otherwise the live domain had to be listed in FRONTEND_ORIGIN or every POST/PATCH/DELETE failed).
-    try { if (new URL(origin).host === req.get("host")) return callback(null, true); } catch { /* fall through */ }
     return callback(new Error("CORS blocked this origin. Set FRONTEND_ORIGIN in .env."));
   },
   credentials: true,                                   // required for the HttpOnly session cookie
   allowedHeaders: ["Content-Type", "Authorization", "X-CSRF-Token"],
   methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
-})(req, res, next));
+}));
 app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 // Explicit asset mount prevents image URLs from depending on static-root resolution.
@@ -54,8 +50,8 @@ app.use("/api/auth/signup", limiter);
 app.use("/api/auth/google", rateLimit({ windowMs: 15 * 60 * 1000, limit: 30, standardHeaders: "draft-7", legacyHeaders: false }));
 // OTP endpoints: per-IP limits here, per-number cooldown/caps/lockout in services/otp.js. Disabled under NODE_ENV=test.
 const otpLimiter = (limit, message) => rateLimit({ windowMs: 15 * 60 * 1000, limit, standardHeaders: "draft-7", legacyHeaders: false, skip: () => process.env.NODE_ENV === "test", message: { success: false, code: "RATE_LIMITED", message } });
-app.use(["/api/auth/phone/send-otp", "/api/auth/phone/link/send-otp"], otpLimiter(10, "Too many OTP requests. Please try again in a few minutes."));
-app.use(["/api/auth/phone/verify-otp", "/api/auth/phone/link/verify-otp"], otpLimiter(20, "Too many verification attempts. Please try again in a few minutes."));
+app.use(["/api/auth/phone/send-otp"], otpLimiter(10, "Too many OTP requests. Please try again in a few minutes."));
+app.use(["/api/auth/phone/verify-otp"], otpLimiter(20, "Too many verification attempts. Please try again in a few minutes."));
 app.use("/api", (_req, res, next) => { res.set("Cache-Control", "no-store"); next(); }); // API responses carry personal data
 
 app.get("/", (_req, res) => res.sendFile(path.resolve(__dirname, "../frontend/index.html")));

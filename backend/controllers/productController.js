@@ -27,7 +27,7 @@ exports.getOne = async (req, res) => {
   res.json({ success: true, product });
 };
 exports.adminList = async (_req, res) => res.json({ success: true, products: await Product.find().sort({ createdAt: -1 }) });
-exports.create = async (req, res) => res.status(201).json({ success: true, product: await Product.create({ ...clean(req.body), createdByAdmin: true }) });
+exports.create = async (req, res) => res.status(201).json({ success: true, product: await Product.create(clean(req.body)) });
 exports.update = async (req, res) => {
   if (!mongoose.isValidObjectId(req.params.id)) return res.status(400).json({ success: false, message: "Invalid product ID." });
   const product = await Product.findByIdAndUpdate(req.params.id, clean(req.body), { new: true, runValidators: true });

@@ -53,7 +53,6 @@ test("register: concurrent race lost at the unique index -> clean 409, not 500",
 });
 test("register: optional profile fields are validated server-side", async () => {
   assert.equal((await call(identity.sendPhoneOtp, { purpose: "register", phone: P, name: "Asha", address: { postalCode: "12" } })).body.code, "INVALID_PROFILE");
-  assert.equal((await call(identity.sendPhoneOtp, { purpose: "register", phone: P, name: "Asha", dateOfBirth: "2999-01-01" })).body.code, "INVALID_PROFILE");
   assert.equal((await call(identity.sendPhoneOtp, { purpose: "register", phone: P, name: "Asha", gender: "x" })).body.code, "INVALID_PROFILE");
 });
 test("login: only a VERIFIED number can log in; unverified holder is invisible (no hijack)", async () => {
@@ -75,16 +74,6 @@ test("legacy placeholder emails never leak to the browser", async () => {
   FakeUser.rows.push({ _id: "p", name: "Old Phone User", email: "phone-abc@phone.vastra.invalid", phone: P, phoneVerified: true, tokenVersion: 0, address: {}, wishlist: [] });
   await call(identity.sendPhoneOtp, { purpose: "login", phone: P });
   assert.equal((await call(identity.verifyPhoneOtp, { purpose: "login", phone: P, code: otp._peekTestCode(P) })).body.user.email, "");
-});
-test("link: legacy email account verifies a number; cannot take one owned by someone else", async () => {
-  FakeUser.rows.push({ _id: "owner", name: "Owner", phone: P, phoneVerified: true });
-  const me = await FakeUser.create({ name: "Legacy", email: "l@e.co", authProvider: "google" });
-  assert.equal((await call(identity.sendLinkOtp, { phone: P }, { user: me })).body.code, "PHONE_EXISTS");
-  const p2 = "+919111111111";
-  assert.equal((await call(identity.sendLinkOtp, { phone: p2 }, { user: me })).statusCode, 200);
-  const r = await call(identity.verifyLinkOtp, { phone: p2, code: otp._peekTestCode(p2) }, { user: me });
-  assert.equal(r.statusCode, 200); assert.equal(me.phoneVerified, true); assert.equal(me.phone, p2); assert.equal(me.authProvider, "google_phone");
-  assert.equal(me.email, "l@e.co", "email untouched; no accounts merged"); assert.equal(FakeUser.rows.length, 2);
 });
 test("OTP provider outage/unconfigured surfaces 503 and creates nothing", async () => {
   const keep = process.env.OTP_PROVIDER; delete process.env.OTP_PROVIDER;

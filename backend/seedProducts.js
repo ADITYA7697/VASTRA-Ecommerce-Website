@@ -1270,15 +1270,11 @@ const products = [
 // Syncs the catalog into MongoDB (also called automatically when the server starts).
 async function syncProducts() {
   // Hide the old demo/electronics catalog so only the curated fashion collection is public.
-  // Products added by an admin are never hidden here (previously every restart deactivated them).
-  await Product.updateMany({ name: { $nin: products.map(p => p.name) }, createdByAdmin: { $ne: true } }, { $set: { active: false } });
+  await Product.updateMany({ name: { $nin: products.map(p => p.name) } }, { $set: { active: false } });
   for (const product of products) {
-    // Stock is only set when the product is first created. Previously every server restart reset all
-    // stock back to the seed value, which also "restocked" items that had sold out.
-    const { stock, ...catalogFields } = product;
     await Product.findOneAndUpdate(
       { name: product.name, category: product.category },
-      { $set: catalogFields, $setOnInsert: { stock } },
+      { $set: product },
       { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true }
     );
   }

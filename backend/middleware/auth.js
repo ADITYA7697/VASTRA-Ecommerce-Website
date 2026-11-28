@@ -10,9 +10,7 @@ const deny = (res, status, code, message) => res.status(status).json({ success: 
 function originAllowed(req) {
   const o = req.headers.origin;
   if (!o) return true;
-  // Compare host only: behind a proxy req.protocol can say "http" while the browser Origin is "https".
-  try { if (new URL(o).host === req.get("host")) return true; } catch { return false; }
-  return origins.list().includes(o);
+  return o === `${req.protocol}://${req.get("host")}` || origins.list().includes(o);
 }
 
 /**

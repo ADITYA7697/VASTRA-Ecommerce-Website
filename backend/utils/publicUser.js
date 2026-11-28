@@ -11,7 +11,6 @@ module.exports = u => ({
   role: u.role,
   authProvider: u.authProvider,
   gender: u.gender || "",
-  dateOfBirth: u.dateOfBirth || null,
   address: u.address || {},
   wishlist: u.wishlist || []
 });

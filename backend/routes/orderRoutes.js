@@ -5,6 +5,7 @@ const wrap = require("../utils/asyncHandler");
 r.post("/", protect, wrap(c.create));
 r.get("/my-orders", protect, wrap(c.mine));
 r.post("/:id/return", protect, wrap(c.requestReturn));
+r.post("/:id/cancel", protect, wrap(c.cancel));
 r.get("/admin/all", protect, adminOnly, wrap(c.adminList));
 r.patch("/admin/:id/return", protect, adminOnly, wrap(c.reviewReturn));
 r.patch("/admin/:id/status", protect, adminOnly, wrap(c.updateStatus));

@@ -19,7 +19,6 @@ const schema = new mongoose.Schema({
   passwordResetHash: { type: String, select: false },
   passwordResetExpires: { type: Date, select: false },
   role: { type: String, enum: ["customer", "admin"], default: "customer" },
-  dateOfBirth: { type: Date },
   gender: { type: String, enum: ["", "Male", "Female", "Other"], default: "" },
   address: {
     line1: { type: String, default: "" }, line2: { type: String, default: "" },

@@ -14,7 +14,6 @@ const schema = new mongoose.Schema({
   stock: { type: Number, default: 0, min: 0 },
   featured: { type: Boolean, default: false },
   active: { type: Boolean, default: true, index: true },
-  createdByAdmin: { type: Boolean, default: false },   // products added from the admin panel are never touched by the catalog sync
   rating: { type: Number, min: 0, max: 5, default: 0 },
   reviews: [{ user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true }, name: { type: String, required: true }, rating: { type: Number, min: 1, max: 5, required: true }, title: { type: String, trim: true, maxlength: 100, default: "" }, comment: { type: String, trim: true, maxlength: 1200, required: true }, createdAt: { type: Date, default: Date.now } }]
 }, { timestamps: true });

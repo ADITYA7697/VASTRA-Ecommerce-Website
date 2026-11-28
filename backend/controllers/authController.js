@@ -69,17 +69,7 @@ exports.updateProfile = async (req, res) => {
     if (name.length < 2 || name.length > 80) return res.status(400).json({ success: false, message: "Name must be between 2 and 80 characters." });
     req.user.name = name;
   }
-  if (req.body.phone !== undefined) {
-    const raw = String(req.body.phone).trim();
-    if (!raw) { if (req.user.phoneVerified) return res.status(400).json({ success: false, message: "Your verified mobile number cannot be removed." }); req.user.phone = ""; }
-    else {
-      const p = normalizePhone(raw, req.body.countryCode);
-      if (!p.ok) return res.status(400).json({ success: false, message: p.reason });
-      // A verified number is your login ID; changing it requires OTP verification (POST /auth/phone/link/*).
-      if (req.user.phoneVerified && p.e164 !== req.user.phone) return res.status(400).json({ success: false, code: "PHONE_VERIFY_REQUIRED", message: "To change your verified mobile number, verify the new number with an OTP." });
-      req.user.phone = p.e164;
-    }
-  }
+  // The mobile number is a login ID: it is set at signup and is not editable from the profile.
   if (req.body.email !== undefined) {
     const e = String(req.body.email).trim().toLowerCase();
     if (e && !EMAIL_RE.test(e)) return res.status(400).json({ success: false, message: "Enter a valid email address." });
@@ -89,10 +79,6 @@ exports.updateProfile = async (req, res) => {
     const g = String(req.body.gender);
     if (!["", "Male", "Female", "Other"].includes(g)) return res.status(400).json({ success: false, message: "Invalid gender selection." });
     req.user.gender = g;
-  }
-  if (req.body.dateOfBirth !== undefined) {
-    if (!req.body.dateOfBirth) req.user.dateOfBirth = undefined;
-    else { const d = new Date(req.body.dateOfBirth); if (isNaN(d) || d > new Date() || d.getFullYear() < 1900) return res.status(400).json({ success: false, message: "Enter a valid date of birth." }); req.user.dateOfBirth = d; }
   }
   if (req.body.address && typeof req.body.address === "object") {
     for (const key of ["line1", "line2", "city", "state", "postalCode", "country"]) {
