@@ -1,7 +1,7 @@
 /* VASTRA production-style frontend bridge: API-first with guest fallback. */
 (() => {
   "use strict";
-  const API_BASE = (["localhost", "127.0.0.1"].includes(window.location.hostname) ? (localStorage.getItem("vastraApiBase") || "http://localhost:5000/api") : `${window.location.origin}/api`).replace(/\/$/, "");
+  const API_BASE = (["localhost", "127.0.0.1"].includes(window.location.hostname) ? (localStorage.getItem("vastraApiBase") || `http://${window.location.hostname}:5000/api`) : `${window.location.origin}/api`).replace(/\/$/, "");
   const $ = (id) => document.getElementById(id);
   const safe = (v) => String(v ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c]));
   const money = (v) => Number(v || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
@@ -102,7 +102,7 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     renderFeatured();
     renderProductDetail();
     renderWishlist();
-    updateCartCount();
+    if (!$("cartItems")) updateCartCount();
   }
   function renderProducts() {
     const grid = $("productGrid"); if (!grid) return;
@@ -129,22 +129,29 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
   }
   function localCartSave() { localStorage.setItem("vastraGuestCart", JSON.stringify(cartItems)); }
   function localCartTotal() { return cartItems.reduce((s, i) => s + Number(i.price || 0) * Number(i.quantity || 1), 0); }
+  function mapServerCart(cart) {
+    return (cart?.items || []).map(i => {
+      const product = i.product && typeof i.product === "object" ? i.product : {};
+      const localProduct = catalog.find(p => String(getId(p)) === String(product._id || i.product));
+      const name = product.name || localProduct?.name || "Product";
+      return {
+        id: i._id, productId: product._id || i.product, name,
+        price: Number(product.price ?? localProduct?.price ?? 0),
+        image: imageOf({ ...localProduct, ...product, name, image: product.image || localProduct?.image }),
+        quantity: Number(i.quantity || 1), size: i.size || ""
+      };
+    });
+  }
+  function paintCartBadge(items = cartItems) {
+    const el = $("cartCount");
+    if (el) el.textContent = items.reduce((s, i) => s + Number(i.quantity || 0), 0);
+  }
   async function getCartData() {
     if (token()) {
       try {
         const data = await request("/cart");
-        return (data.cart?.items || []).map(i => {
-          const product = i.product && typeof i.product === "object" ? i.product : {};
-          const localProduct = catalog.find(p => String(getId(p)) === String(product._id || i.product));
-          const name = product.name || localProduct?.name || "Product";
-          return {
-            id: i._id, productId: product._id || i.product, name,
-            price: Number(product.price ?? localProduct?.price ?? 0),
-            image: imageOf({ ...localProduct, ...product, name, image: product.image || localProduct?.image }),
-            quantity: Number(i.quantity || 1), size: i.size || ""
-          };
-        });
-      } catch (e) { if (/log in|token|account/i.test(e.message)) clearAuth(); }
+        return mapServerCart(data.cart);
+      } catch (e) { if (e.status === 401) clearAuth(); }
     }
     return cartItems;
   }
@@ -159,29 +166,42 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     if (sizeSelect && !sizeSelect.value) { sizeSelect.focus(); return notify("Please select a size first.", true); }
     if (Number(p.stock) <= 0) return notify("This item is currently out of stock.", true);
     if (token() && p._id) {
-      try { await request("/cart/items", { method: "POST", body: JSON.stringify({ productId: p._id, quantity: 1, size: document.querySelector("[name=productSize]")?.value || "" }) }); notify("Added to your account cart ✓"); updateCartCount(); return; }
-      catch (e) { notify(e.message, true); return; }
+      try {
+        const data = await request("/cart/items", { method: "POST", body: JSON.stringify({ productId: p._id, quantity: 1, size: document.querySelector("[name=productSize]")?.value || "" }) });
+        cartItems = mapServerCart(data.cart);
+        notify("Added to your account cart ✓");
+        paintCartBadge(cartItems);
+        return;
+      } catch (e) { notify(e.message, true); return; }
     }
     const old = cartItems.find(i => String(i.id) === String(id));
     if (old) old.quantity = Math.min(20, Number(old.quantity) + 1);
     else cartItems.push({ id, name: p.name, price: Number(p.price), image: imageOf(p), quantity: 1, size: document.querySelector("[name=productSize]")?.value || "" });
-    localCartSave(); notify("Added to cart ✓"); updateCartCount(); renderCart();
+    localCartSave(); notify("Added to cart ✓"); paintCartBadge(cartItems); renderCart();
   }
   async function updateCartCount() {
     const el = $("cartCount"); if (!el) return;
     const items = await getCartData();
-    el.textContent = items.reduce((s, i) => s + Number(i.quantity || 0), 0);
+    cartItems = items;
+    paintCartBadge(items);
+  }
+  function paintCartDom(items) {
+    const container = $("cartItems"); if (!container) return;
+    if (!items.length) {
+      container.innerHTML = `<div class="empty-cart"><div class="empty-cart-icon">🛒</div><h2>Your cart is empty</h2><p>Find something you love.</p><a href="products.html" class="btn">Start Shopping</a></div>`;
+      updateTotals(0); syncCheckoutButton(); paintCartBadge(items); return;
+    }
+    container.innerHTML = items.map(i => {
+      const product = catalog.find(p => String(getId(p)) === String(i.productId || i.id));
+      const img = normalizeImage(i.image) || (product ? imageOf(product) : localImageFor({name:i.name})) || PLACEHOLDER_IMAGE;
+      return `<article class="cart-product" data-cart-row="${safe(i.id)}"><img src="${safe(img)}" data-fallback="${safe(localImageFor({name:i.name}))}" alt="${safe(i.name)}" loading="lazy" onerror="${imageErrorHandler}"><div class="cart-product-info"><h3>${safe(i.name)}</h3><p>₹${money(i.price)} ${i.size?`· Size ${safe(i.size)}`:""}</p></div><div class="quantity"><button data-cart-action="minus" data-id="${safe(i.id)}" aria-label="Decrease quantity">−</button><span>${i.quantity}</span><button data-cart-action="plus" data-id="${safe(i.id)}" aria-label="Increase quantity">+</button></div><strong class="cart-price">₹${money(i.price*i.quantity)}</strong><button class="remove-btn" data-cart-action="remove" data-id="${safe(i.id)}" aria-label="Remove">×</button></article>`;
+    }).join("");
+    updateTotals(items.reduce((s,i)=>s+Number(i.price)*Number(i.quantity),0)); syncCheckoutButton(); paintCartBadge(items);
   }
   async function renderCart() {
     const container = $("cartItems"); if (!container) return;
     const items = await getCartData(); cartItems = items;
-    if (!items.length) { container.innerHTML = `<div class="empty-cart"><div class="empty-cart-icon">🛒</div><h2>Your cart is empty</h2><p>Find something you love.</p><a href="products.html" class="btn">Start Shopping</a></div>`; updateTotals(0); syncCheckoutButton(); return; }
-    container.innerHTML = items.map(i => {
-      const product = catalog.find(p => String(getId(p)) === String(i.productId || i.id));
-      const img = normalizeImage(i.image) || (product ? imageOf(product) : localImageFor({name:i.name})) || PLACEHOLDER_IMAGE;
-      return `<article class="cart-product"><img src="${safe(img)}" data-fallback="${safe(localImageFor({name:i.name}))}" alt="${safe(i.name)}" loading="lazy" onerror="${imageErrorHandler}"><div class="cart-product-info"><h3>${safe(i.name)}</h3><p>₹${money(i.price)} ${i.size?`· Size ${safe(i.size)}`:""}</p></div><div class="quantity"><button data-cart-action="minus" data-id="${safe(i.id)}" aria-label="Decrease quantity">−</button><span>${i.quantity}</span><button data-cart-action="plus" data-id="${safe(i.id)}" aria-label="Increase quantity">+</button></div><strong class="cart-price">₹${money(i.price*i.quantity)}</strong><button class="remove-btn" data-cart-action="remove" data-id="${safe(i.id)}" aria-label="Remove">×</button></article>`;
-    }).join("");
-    updateTotals(items.reduce((s,i)=>s+Number(i.price)*Number(i.quantity),0)); syncCheckoutButton();
+    paintCartDom(items);
   }
   // Guests may fill the cart, but "Proceed to Checkout" only sends them to login until they sign in or register.
   function syncCheckoutButton() {
@@ -191,38 +211,117 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     b.classList.toggle("is-locked", guest); b.setAttribute("aria-disabled", String(guest));
   }
   function updateTotals(total) { ["subtotal","total"].forEach(id => { if ($(id)) $(id).textContent = money(total); }); }
-  async function cartAction(action, id) {
-    if (token()) {
+  const cartSyncTimers = new Map();
+  const cartSyncSeq = new Map();
+  const cartPendingOps = new Map();
+  const cartInFlight = new Set();
+  function sendCartSync(itemId, op, seq) {
+    const p = (async () => {
       try {
-        const data = await request("/cart");
-        const item = (data.cart?.items || []).find(i => String(i._id) === String(id));
-        if (action === "remove" && item) await request(`/cart/items/${id}`, { method: "DELETE" });
-        else if (item && action === "plus") await request(`/cart/items/${id}`, { method: "PATCH", body: JSON.stringify({ quantity: Math.min(20, item.quantity + 1) }) });
-        else if (item && action === "minus") {
-          if (item.quantity <= 1) await request(`/cart/items/${id}`, { method: "DELETE" });
-          else await request(`/cart/items/${id}`, { method: "PATCH", body: JSON.stringify({ quantity: item.quantity - 1 }) });
+        const res = op.type === "delete"
+          ? await request(`/cart/items/${encodeURIComponent(itemId)}`, { method: "DELETE" })
+          : await request(`/cart/items/${encodeURIComponent(itemId)}`, { method: "PATCH", body: JSON.stringify({ quantity: op.quantity }) });
+        if (cartSyncSeq.get(itemId) === seq && res?.cart) {
+          cartItems = mapServerCart(res.cart);
+          updateTotals(cartItems.reduce((s, i) => s + Number(i.price) * Number(i.quantity), 0));
+          paintCartBadge(cartItems);
         }
-      } catch (e) { notify(e.message, true); }
-    } else {
-      const item = cartItems.find(i => String(i.id) === String(id));
-      if (action === "remove") cartItems = cartItems.filter(i => String(i.id) !== String(id));
-      else if (item && action === "plus") item.quantity = Math.min(20, item.quantity + 1);
-      else if (item && action === "minus") { if (item.quantity <= 1) cartItems = cartItems.filter(i => i !== item); else item.quantity--; }
-      localCartSave();
+      } catch (e) {
+        if (cartSyncSeq.get(itemId) === seq) {
+          notify(e.message, true);
+          await renderCart();
+        }
+      }
+    })();
+    cartInFlight.add(p);
+    p.finally(() => cartInFlight.delete(p));
+    return p;
+  }
+  async function flushPendingCartSync() {
+    for (const [itemId, timer] of cartSyncTimers.entries()) {
+      clearTimeout(timer);
+      cartSyncTimers.delete(itemId);
+      const op = cartPendingOps.get(itemId);
+      cartPendingOps.delete(itemId);
+      if (op) sendCartSync(itemId, op, cartSyncSeq.get(itemId));
     }
-    await renderCart(); await updateCartCount();
+    if (cartInFlight.size) await Promise.allSettled([...cartInFlight]);
+  }
+  async function cartAction(action, id) {
+    const key = String(id);
+    const item = cartItems.find(i => String(i.id) === key);
+    if (!item) return;
+    let nextQty = Number(item.quantity || 1);
+    if (action === "remove") nextQty = 0;
+    else if (action === "plus") {
+      if (nextQty >= 20) return;
+      nextQty = Math.min(20, nextQty + 1);
+    } else if (action === "minus") {
+      nextQty = nextQty <= 1 ? 0 : nextQty - 1;
+    } else return;
+
+    // Instant optimistic DOM update (zero wait, zero image flicker)
+    if (nextQty <= 0) {
+      cartItems = cartItems.filter(i => String(i.id) !== key);
+      if (!cartItems.length) {
+        paintCartDom(cartItems);
+      } else {
+        const row = document.querySelector(`[data-cart-row="${CSS.escape ? CSS.escape(key) : key}"]`);
+        if (row) row.remove(); else paintCartDom(cartItems);
+        updateTotals(cartItems.reduce((s, i) => s + Number(i.price) * Number(i.quantity), 0));
+        paintCartBadge(cartItems);
+      }
+    } else {
+      item.quantity = nextQty;
+      const row = document.querySelector(`[data-cart-row="${CSS.escape ? CSS.escape(key) : key}"]`);
+      if (row) {
+        const qtySpan = row.querySelector(".quantity span");
+        if (qtySpan) qtySpan.textContent = nextQty;
+        const priceEl = row.querySelector(".cart-price");
+        if (priceEl) priceEl.textContent = `₹${money(Number(item.price) * nextQty)}`;
+      } else {
+        paintCartDom(cartItems);
+      }
+      updateTotals(cartItems.reduce((s, i) => s + Number(i.price) * Number(i.quantity), 0));
+      paintCartBadge(cartItems);
+    }
+
+    if (!token()) {
+      localCartSave();
+      return;
+    }
+
+    const seq = (cartSyncSeq.get(key) || 0) + 1;
+    cartSyncSeq.set(key, seq);
+    if (cartSyncTimers.has(key)) {
+      clearTimeout(cartSyncTimers.get(key));
+      cartSyncTimers.delete(key);
+    }
+    const op = nextQty <= 0 ? { type: "delete" } : { type: "patch", quantity: nextQty };
+    if (op.type === "delete") {
+      cartPendingOps.delete(key);
+      sendCartSync(key, op, seq);
+    } else {
+      cartPendingOps.set(key, op);
+      cartSyncTimers.set(key, setTimeout(() => {
+        cartSyncTimers.delete(key);
+        cartPendingOps.delete(key);
+        sendCartSync(key, op, seq);
+      }, 180));
+    }
   }
   async function clearCart() {
     const button = document.querySelector(".clear-btn[onclick=\"clearCart()\"]");
     if (button) { button.disabled = true; button.textContent = "Clearing…"; }
     try {
+      for (const timer of cartSyncTimers.values()) clearTimeout(timer);
+      cartSyncTimers.clear(); cartPendingOps.clear();
       if (token()) {
         await request("/cart", { method: "DELETE" });
       }
       cartItems = [];
       localStorage.removeItem("vastraGuestCart");
-      await renderCart();
-      await updateCartCount();
+      paintCartDom(cartItems);
       notify("Your cart has been cleared.");
     } catch (e) {
       notify(e.message || "Could not clear your cart. Please try again.", true);
@@ -422,10 +521,21 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
   async function renderProfile() {
     const content=$("profileContent");if(!content)return;
     const guest=$("profileGuest");
-    if(!token()){if(guest)guest.style.display="grid";content.style.display="none";return;}
     try {
-      const data=await request("/auth/me");const u=data.user,a=u.address||{};
+      let data;
+      if (token()) {
+        data = await request("/auth/me");
+      } else {
+        const res = await fetch(`${API_BASE}/auth/me`, { credentials: "include" });
+        if (!res.ok) { if(guest)guest.style.display="grid"; content.style.display="none"; return; }
+        data = await res.json();
+        if (data?.user) setAuth(data);
+        else { if(guest)guest.style.display="grid"; content.style.display="none"; return; }
+      }
+      if (data.csrfToken) localStorage.setItem("vastraCsrf", data.csrfToken);
+      const u=data.user,a=u.address||{};
       if(guest)guest.style.display="none";content.style.display="block";
+      document.querySelectorAll('.nav a[href="login.html"],.nav a[href="signup.html"]').forEach(link=>{link.style.display="none";});
       const values={profileName:u.name,profileEmail:u.email,profilePhone:u.phone,profileAddress:a.line1,profileCity:a.city,profileState:a.state,profilePincode:a.postalCode,profileGender:u.gender||""};
       Object.entries(values).forEach(([id,v])=>{if($(id))$(id).value=v||"";});
       [["profileHeaderName",u.name],["profileHeaderEmail",u.email],["summaryName",u.name],["summaryEmail",u.email],["profileWishlistQuickCount",(u.wishlist||[]).length]].forEach(([id,v])=>{if($(id))$(id).textContent=v??"";});
@@ -487,7 +597,37 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
       });
     }
   }
+  async function redirectLoggedInAccountPage() {
+    const page = (location.pathname.split("/").pop() || "").toLowerCase();
+    if (page === "account.html" || page === "account") {
+      if (token()) { location.replace("profile.html"); return true; }
+      try {
+        const res = await fetch(`${API_BASE}/auth/me`, { credentials: "include" });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.user && data.user.role !== "admin") { setAuth(data); location.replace("profile.html"); return true; }
+        }
+      } catch {}
+    } else if (["login.html", "login", "signup.html", "signup"].includes(page)) {
+      if (token()) {
+        try {
+          const data = await request("/auth/me");
+          if (data?.user && data.user.role !== "admin") {
+            setAuth(data);
+            const next = sessionStorage.getItem("vastraReturnTo") || "profile.html";
+            sessionStorage.removeItem("vastraReturnTo");
+            location.replace(next);
+            return true;
+          }
+        } catch {}
+      }
+    }
+    return false;
+  }
   function init() {
+    const page = (location.pathname.split("/").pop() || "").toLowerCase();
+    if ((page === "account.html" || page === "account") && token()) { location.replace("profile.html"); return; }
+    redirectLoggedInAccountPage();
     const requestedCategory = (new URLSearchParams(location.search).get("category") || "").toLowerCase();
     if (requestedCategory) {
       const requestedButton = [...document.querySelectorAll(".filter-btn")].find(b => b.dataset.category === requestedCategory);
@@ -496,12 +636,13 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     if(token())document.querySelectorAll('.nav a[href="login.html"],.nav a[href="signup.html"]').forEach(a=>{a.style.display="none";});
     setupEvents();setupLogin();setupSignup();setupAdminLogin();setupPasswordReset();catalogReady=loadCatalog();syncSession();
     renderCart();renderProfile();renderOrders();renderSuccess();setupCheckout();loadAdmin();
-    if($("cartCount"))updateCartCount();
+    if($("cartCount") && !$("cartItems"))updateCartCount();
   }
   window.checkout=async function(){
     const button = document.querySelector(".checkout-btn");
     if (button) { button.disabled = true; button.textContent = "Checking cart…"; }
     try {
+      await flushPendingCartSync();
       const items = await getCartData();
       if (!items.length) { notify("Your cart is empty. Add a product before checkout.", true); return; }
       if (!token()) {
