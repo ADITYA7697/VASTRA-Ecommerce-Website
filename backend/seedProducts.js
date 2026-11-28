@@ -27,7 +27,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "unisex"
   },
   {
     "name": "Relaxed Premium Hoodie",
@@ -53,7 +54,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "unisex"
   },
   {
     "name": "Straight Fit Denim Jeans",
@@ -79,7 +81,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "men"
   },
   {
     "name": "Oxford Casual Shirt",
@@ -105,7 +108,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "men"
   },
   {
     "name": "Minimal Utility Jacket",
@@ -131,7 +135,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "men"
   },
   {
     "name": "Everyday Crewneck Sweatshirt",
@@ -157,7 +162,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "unisex"
   },
   {
     "name": "Linen Blend Summer Shirt",
@@ -183,7 +189,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "men"
   },
   {
     "name": "Wide-Leg Casual Trousers",
@@ -209,7 +216,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "women"
   },
   {
     "name": "Classic White Sneakers",
@@ -236,7 +244,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "unisex"
   },
   {
     "name": "Retro Street Sneakers",
@@ -263,7 +272,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "unisex"
   },
   {
     "name": "Structured Everyday Backpack",
@@ -286,7 +296,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "unisex"
   },
   {
     "name": "Minimal Crossbody Bag",
@@ -309,7 +320,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "women"
   },
   {
     "name": "Modern Black Sunglasses",
@@ -331,7 +343,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "unisex"
   },
   {
     "name": "Everyday Optical Frames",
@@ -354,7 +367,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "unisex"
   },
   {
     "name": "Classic Leather-Look Belt",
@@ -380,7 +394,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "men"
   },
   {
     "name": "Ribbed Knit Beanie",
@@ -403,7 +418,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "unisex"
   },
   {
     "name": "Minimal Everyday Tote",
@@ -426,7 +442,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "women"
   },
   {
     "name": "Lightweight Bomber Jacket",
@@ -452,7 +469,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "men"
   },
   {
     "name": "Basic Round Neck Tee",
@@ -479,7 +497,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Printed Graphic T-Shirt",
@@ -505,7 +524,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Cotton Casual Shirt",
@@ -531,7 +551,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "men"
   },
   {
     "name": "Lightweight Zip Hoodie",
@@ -557,7 +578,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Slim Fit Denim Jeans",
@@ -583,7 +605,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "men"
   },
   {
     "name": "Casual Jogger Trousers",
@@ -609,7 +632,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Everyday Canvas Sneakers",
@@ -635,7 +659,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Mini Sling Crossbody Bag",
@@ -658,7 +683,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "women"
   },
   {
     "name": "Daily Canvas Tote",
@@ -681,7 +707,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "women"
   },
   {
     "name": "Round Frame Sunglasses",
@@ -703,7 +730,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Everyday Reversible Belt",
@@ -728,7 +756,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "men"
   },
   {
     "name": "Classic Cotton Polo T-Shirt",
@@ -754,7 +783,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.4
+    "rating": 4.4,
+    "gender": "men"
   },
   {
     "name": "Slim Chino Trousers",
@@ -781,7 +811,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.4
+    "rating": 4.4,
+    "gender": "men"
   },
   {
     "name": "Mini Everyday Backpack",
@@ -804,7 +835,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Oversized Drop-Shoulder Tee",
@@ -830,7 +862,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.4
+    "rating": 4.4,
+    "gender": "unisex"
   },
   {
     "name": "V-Neck Cotton Tee",
@@ -856,7 +889,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "men"
   },
   {
     "name": "Striped Casual Shirt",
@@ -882,7 +916,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "men"
   },
   {
     "name": "Checked Flannel Shirt",
@@ -908,7 +943,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.4
+    "rating": 4.4,
+    "gender": "men"
   },
   {
     "name": "Half Sleeve Linen Shirt",
@@ -934,7 +970,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "men"
   },
   {
     "name": "Pullover Fleece Hoodie",
@@ -960,7 +997,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.5
+    "rating": 4.5,
+    "gender": "unisex"
   },
   {
     "name": "Basic Crew Sweatshirt",
@@ -986,7 +1024,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Tapered Fit Jeans",
@@ -1013,7 +1052,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.4
+    "rating": 4.4,
+    "gender": "men"
   },
   {
     "name": "Cargo Pocket Trousers",
@@ -1040,7 +1080,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Track Pants Joggers",
@@ -1066,7 +1107,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.2
+    "rating": 4.2,
+    "gender": "unisex"
   },
   {
     "name": "Light Windcheater Jacket",
@@ -1092,7 +1134,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Low-Top Canvas Shoes",
@@ -1119,7 +1162,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Slip-On Casual Sneakers",
@@ -1146,7 +1190,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Laptop Backpack 20L",
@@ -1169,7 +1214,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.4
+    "rating": 4.4,
+    "gender": "unisex"
   },
   {
     "name": "Printed Shopper Tote",
@@ -1192,7 +1238,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.2
+    "rating": 4.2,
+    "gender": "women"
   },
   {
     "name": "Aviator Sunglasses",
@@ -1215,7 +1262,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "men"
   },
   {
     "name": "Blue-Light Screen Glasses",
@@ -1238,7 +1286,8 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.3
+    "rating": 4.3,
+    "gender": "unisex"
   },
   {
     "name": "Casual Canvas Belt",
@@ -1263,7 +1312,955 @@ const products = [
     ],
     "active": true,
     "brand": "VASTRA",
-    "rating": 4.2
+    "rating": 4.2,
+    "gender": "men"
+  },
+  {
+    "name": "Chunky Cable-Knit Wool Sweater",
+    "price": 749,
+    "category": "winter",
+    "image": "assets/winter-cable-sweater.jpg",
+    "images": [
+      "assets/winter-cable-sweater.jpg"
+    ],
+    "description": "Thick cable-knit oatmeal wool sweater built for crisp winter days.",
+    "originalPrice": 949,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Oatmeal",
+      "Cream"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "unisex"
+  },
+  {
+    "name": "Colorblock Streetwear Fleece Hoodie",
+    "price": 699,
+    "category": "winter",
+    "image": "assets/winter-colorblock-hoodie.jpg",
+    "images": [
+      "assets/winter-colorblock-hoodie.jpg"
+    ],
+    "description": "Trendy burgundy, navy & cream colorblock oversized fleece hoodie.",
+    "originalPrice": 899,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Burgundy/Navy"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "unisex"
+  },
+  {
+    "name": "Corduroy Sherpa Trucker Jacket",
+    "price": 899,
+    "category": "winter",
+    "image": "assets/winter-corduroy-jacket.jpg",
+    "images": [
+      "assets/winter-corduroy-jacket.jpg"
+    ],
+    "description": "Warm tan ribbed corduroy jacket with plush cream sherpa collar.",
+    "originalPrice": 1149,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Tan",
+      "Brown"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.9,
+    "gender": "men"
+  },
+  {
+    "name": "Charcoal Fleece Cargo Lowers",
+    "price": 599,
+    "category": "winter",
+    "image": "assets/winter-cargo-joggers.jpg",
+    "images": [
+      "assets/winter-cargo-joggers.jpg"
+    ],
+    "description": "Heavyweight fleece-lined winter cargo joggers with cuffed ankles.",
+    "originalPrice": 749,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Charcoal",
+      "Black"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.7,
+    "gender": "men"
+  },
+  {
+    "name": "Nordic Fair Isle Knit Sweater",
+    "price": 799,
+    "category": "winter",
+    "image": "assets/winter-fairisle-sweater.jpg",
+    "images": [
+      "assets/winter-fairisle-sweater.jpg"
+    ],
+    "description": "Festive Nordic Fair Isle patterned wool sweater in cream & burgundy.",
+    "originalPrice": 999,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Cream/Burgundy"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "women"
+  },
+  {
+    "name": "Acid-Washed Sage Oversized Hoodie",
+    "price": 649,
+    "category": "winter",
+    "image": "assets/winter-sage-hoodie.jpg",
+    "images": [
+      "assets/winter-sage-hoodie.jpg"
+    ],
+    "description": "Vintage acid-washed sage green heavyweight drop-shoulder hoodie.",
+    "originalPrice": 799,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Sage Green"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.7,
+    "gender": "unisex"
+  },
+  {
+    "name": "Olive Quilted Puffer Bomber Jacket",
+    "price": 849,
+    "category": "winter",
+    "image": "assets/winter-olive-puffer.jpg",
+    "images": [
+      "assets/winter-olive-puffer.jpg"
+    ],
+    "description": "Windproof olive quilted puffer bomber with stand collar & zip pockets.",
+    "originalPrice": 1099,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Olive"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "men"
+  },
+  {
+    "name": "Heavyweight Baggy Fleece Lowers",
+    "price": 549,
+    "category": "winter",
+    "image": "assets/winter-baggy-sweatpants.jpg",
+    "images": [
+      "assets/winter-baggy-sweatpants.jpg"
+    ],
+    "description": "Ultra-soft oatmeal heather baggy winter sweatpants with drawstring.",
+    "originalPrice": 699,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Oatmeal Grey"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.7,
+    "gender": "unisex"
+  },
+  {
+    "name": "Espresso Quarter-Zip Knit Sweater",
+    "price": 749,
+    "category": "winter",
+    "image": "assets/winter-qzip-sweater.jpg",
+    "images": [
+      "assets/winter-qzip-sweater.jpg"
+    ],
+    "description": "Ribbed espresso brown quarter-zip winter sweater for smart layering.",
+    "originalPrice": 949,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Espresso Brown"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.7,
+    "gender": "men"
+  },
+  {
+    "name": "Heavyweight Forest Fleece Hoodie",
+    "price": 699,
+    "category": "winter",
+    "image": "assets/winter-oversized-hoodie.jpg",
+    "images": [
+      "assets/winter-oversized-hoodie.jpg"
+    ],
+    "description": "420 GSM deep forest green cotton fleece hoodie with double hood.",
+    "originalPrice": 899,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Forest Green"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "unisex"
+  },
+  {
+    "name": "Suede Shearling Aviator Jacket",
+    "price": 899,
+    "category": "winter",
+    "image": "assets/winter-shearling-jacket.jpg",
+    "images": [
+      "assets/winter-shearling-jacket.jpg"
+    ],
+    "description": "Chocolate faux-suede biker aviator jacket with warm shearling trim.",
+    "originalPrice": 1199,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Chocolate Brown"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.9,
+    "gender": "men"
+  },
+  {
+    "name": "Espresso Corduroy Winter Lowers",
+    "price": 649,
+    "category": "winter",
+    "image": "assets/winter-corduroy-trousers.jpg",
+    "images": [
+      "assets/winter-corduroy-trousers.jpg"
+    ],
+    "description": "Relaxed-fit brown ribbed corduroy winter trousers for warm styling.",
+    "originalPrice": 849,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "colors": [
+      "Espresso Brown"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.7,
+    "gender": "unisex"
+  },
+  {
+    "name": "Navy & Cream Striped Knit Sweater",
+    "price": 699,
+    "category": "winter",
+    "image": "assets/winter-striped-sweater.jpg",
+    "images": [
+      "assets/winter-striped-sweater.jpg"
+    ],
+    "description": "Chunky ribbed Breton-striped winter sweater in navy and cream.",
+    "originalPrice": 899,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Navy/Cream"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.7,
+    "gender": "women"
+  },
+  {
+    "name": "Sherpa-Lined Winter Zip Hoodie",
+    "price": 799,
+    "category": "winter",
+    "image": "assets/winter-zip-hoodie.jpg",
+    "images": [
+      "assets/winter-zip-hoodie.jpg"
+    ],
+    "description": "Full-zip heather grey hoodie lined inside with plush cream sherpa.",
+    "originalPrice": 999,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Heather Grey"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "unisex"
+  },
+  {
+    "name": "Matte Black Quilted Puffer Jacket",
+    "price": 899,
+    "category": "winter",
+    "image": "assets/winter-puffer-jacket.jpg",
+    "images": [
+      "assets/winter-puffer-jacket.jpg"
+    ],
+    "description": "Insulated hooded matte black puffer jacket for chilly nights.",
+    "originalPrice": 1149,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Matte Black"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.9,
+    "gender": "unisex"
+  },
+  {
+    "name": "Navy Thermal Striped Track Lowers",
+    "price": 499,
+    "category": "winter",
+    "image": "assets/winter-track-lowers.jpg",
+    "images": [
+      "assets/winter-track-lowers.jpg"
+    ],
+    "description": "Warm brushed-fleece navy winter track pants with cream side stripe.",
+    "originalPrice": 649,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Navy/Cream"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.6,
+    "gender": "men"
+  },
+  {
+    "name": "Camel Button-Up Knit Cardigan",
+    "price": 799,
+    "category": "winter",
+    "image": "assets/winter-cardigan.jpg",
+    "images": [
+      "assets/winter-cardigan.jpg"
+    ],
+    "description": "Chunky camel knitted cardigan with tortoiseshell buttons and warmth.",
+    "originalPrice": 999,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Camel"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "women"
+  },
+  {
+    "name": "Half-Zip Polar Fleece Pullover",
+    "price": 699,
+    "category": "winter",
+    "image": "assets/winter-fleece-pullover.jpg",
+    "images": [
+      "assets/winter-fleece-pullover.jpg"
+    ],
+    "description": "Cozy cream & olive colorblock polar fleece half-zip pullover.",
+    "originalPrice": 899,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Cream/Olive"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "unisex"
+  },
+  {
+    "name": "Tailored Charcoal Wool Overcoat",
+    "price": 899,
+    "category": "winter",
+    "image": "assets/winter-wool-overcoat.jpg",
+    "images": [
+      "assets/winter-wool-overcoat.jpg"
+    ],
+    "description": "Sharp longline charcoal wool-blend overcoat with notched lapels.",
+    "originalPrice": 1199,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Charcoal"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.9,
+    "gender": "men"
+  },
+  {
+    "name": "Ribbed Charcoal Turtleneck Sweater",
+    "price": 599,
+    "category": "winter",
+    "image": "assets/winter-turtleneck-sweater.jpg",
+    "images": [
+      "assets/winter-turtleneck-sweater.jpg"
+    ],
+    "description": "Sleek charcoal ribbed turtleneck pullover ideal under jackets.",
+    "originalPrice": 749,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Charcoal"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.7,
+    "gender": "unisex"
+  },
+  {
+    "name": "Classic Navy Wool Varsity Jacket",
+    "price": 849,
+    "category": "winter",
+    "image": "assets/winter-varsity-jacket.jpg",
+    "images": [
+      "assets/winter-varsity-jacket.jpg"
+    ],
+    "description": "Wool-blend navy & cream varsity jacket with striped ribbed trim.",
+    "originalPrice": 1099,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Navy/Cream"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "men"
+  },
+  {
+    "name": "Quilted Charcoal Puffer Vest",
+    "price": 599,
+    "category": "winter",
+    "image": "assets/winter-puffer-vest.jpg",
+    "images": [
+      "assets/winter-puffer-vest.jpg"
+    ],
+    "description": "Lightweight insulated sleeveless gilet vest to layer over hoodies.",
+    "originalPrice": 749,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Charcoal/Black"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.6,
+    "gender": "men"
+  },
+  {
+    "name": "Tan Suede Shearling Chelsea Boots",
+    "price": 899,
+    "category": "winter",
+    "image": "assets/winter-chelsea-boots.jpg",
+    "images": [
+      "assets/winter-chelsea-boots.jpg"
+    ],
+    "description": "Warm tan suede ankle boots with shearling trim and chunky lug sole.",
+    "originalPrice": 1149,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "6",
+      "7",
+      "8",
+      "9",
+      "10"
+    ],
+    "colors": [
+      "Tan Suede"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "women"
+  },
+  {
+    "name": "Winter Scarf, Beanie & Gloves Set",
+    "price": 449,
+    "category": "winter",
+    "image": "assets/winter-scarf-beanie.jpg",
+    "images": [
+      "assets/winter-scarf-beanie.jpg"
+    ],
+    "description": "3-piece burgundy & oatmeal ribbed wool scarf, beanie and gloves set.",
+    "originalPrice": 599,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "One Size"
+    ],
+    "colors": [
+      "Burgundy/Oatmeal"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8,
+    "gender": "unisex"
+  },
+  {
+    "name": "Womens Pearl-Button Cable Cardigan",
+    "price": 699,
+    "category": "winter",
+    "gender": "women",
+    "image": "assets/women-cropped-cardigan.jpg",
+    "images": [
+      "assets/women-cropped-cardigan.jpg"
+    ],
+    "description": "Cropped ivory cable-knit cardigan finished with delicate pearl buttons.",
+    "originalPrice": 899,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory Cream"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.9
+  },
+  {
+    "name": "Womens Blush Pink Cropped Puffer",
+    "price": 849,
+    "category": "winter",
+    "gender": "women",
+    "image": "assets/women-pink-puffer.jpg",
+    "images": [
+      "assets/women-pink-puffer.jpg"
+    ],
+    "description": "Chic dusty-rose cropped quilted puffer jacket with high stand collar.",
+    "originalPrice": 1099,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Blush Pink"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.9
+  },
+  {
+    "name": "Womens Belted Beige Trench Coat",
+    "price": 899,
+    "category": "winter",
+    "gender": "women",
+    "image": "assets/women-beige-trench.jpg",
+    "images": [
+      "assets/women-beige-trench.jpg"
+    ],
+    "description": "Double-breasted warm wool-blend trench overcoat with waist belt.",
+    "originalPrice": 1149,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Warm Beige"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.9
+  },
+  {
+    "name": "Womens Burgundy Ribbed Sweater Dress",
+    "price": 749,
+    "category": "winter",
+    "gender": "women",
+    "image": "assets/women-sweater-dress.jpg",
+    "images": [
+      "assets/women-sweater-dress.jpg"
+    ],
+    "description": "Cozy ribbed turtleneck knit midi sweater dress for winter evenings.",
+    "originalPrice": 949,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Burgundy"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8
+  },
+  {
+    "name": "Womens Lavender Oversized Hoodie",
+    "price": 649,
+    "category": "winter",
+    "gender": "women",
+    "image": "assets/women-lavender-hoodie.jpg",
+    "images": [
+      "assets/women-lavender-hoodie.jpg"
+    ],
+    "description": "Soft pastel lavender brushed-fleece oversized hoodie with front pocket.",
+    "originalPrice": 799,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Pastel Lavender"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8
+  },
+  {
+    "name": "Womens High-Waist Wool Trousers",
+    "price": 699,
+    "category": "clothing",
+    "gender": "women",
+    "image": "assets/women-wide-trousers.jpg",
+    "images": [
+      "assets/women-wide-trousers.jpg"
+    ],
+    "description": "Tailored high-waist pleated wide-leg wool-blend winter lowers.",
+    "originalPrice": 899,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34"
+    ],
+    "colors": [
+      "Taupe Beige"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8
+  },
+  {
+    "name": "Womens Emerald Floral Midi Dress",
+    "price": 749,
+    "category": "clothing",
+    "gender": "women",
+    "image": "assets/women-midi-dress.jpg",
+    "images": [
+      "assets/women-midi-dress.jpg"
+    ],
+    "description": "Flowy emerald green floral wrap midi dress with waist tie.",
+    "originalPrice": 949,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Emerald Green"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.9
+  },
+  {
+    "name": "Womens Charcoal Pleated Midi Skirt",
+    "price": 599,
+    "category": "clothing",
+    "gender": "women",
+    "image": "assets/women-pleated-skirt.jpg",
+    "images": [
+      "assets/women-pleated-skirt.jpg"
+    ],
+    "description": "Structured high-waist charcoal pleated wool-blend midi skirt.",
+    "originalPrice": 749,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Charcoal"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.7
+  },
+  {
+    "name": "Mens Tailored Navy Smart Blazer",
+    "price": 899,
+    "category": "clothing",
+    "gender": "men",
+    "image": "assets/men-navy-blazer.jpg",
+    "images": [
+      "assets/men-navy-blazer.jpg"
+    ],
+    "description": "Sharp structured deep navy smart-casual blazer for events & office.",
+    "originalPrice": 1149,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Deep Navy"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.9
+  },
+  {
+    "name": "Mens Textured Ribbed Knit Polo",
+    "price": 649,
+    "category": "clothing",
+    "gender": "men",
+    "image": "assets/men-knit-polo.jpg",
+    "images": [
+      "assets/men-knit-polo.jpg"
+    ],
+    "description": "Old-money cream & olive vertical-ribbed long-sleeve knit polo sweater.",
+    "originalPrice": 849,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Cream/Olive"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8
+  },
+  {
+    "name": "Mens Olive Utility Cargo Pants",
+    "price": 699,
+    "category": "clothing",
+    "gender": "men",
+    "image": "assets/men-cargo-pants.jpg",
+    "images": [
+      "assets/men-cargo-pants.jpg"
+    ],
+    "description": "Relaxed-fit deep olive cotton-twill cargo lowers with utility pockets.",
+    "originalPrice": 899,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "colors": [
+      "Deep Olive"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8
+  },
+  {
+    "name": "Mens Camel Suede Bomber Jacket",
+    "price": 849,
+    "category": "winter",
+    "gender": "men",
+    "image": "assets/men-suede-bomber.jpg",
+    "images": [
+      "assets/men-suede-bomber.jpg"
+    ],
+    "description": "Sleek camel tan faux-suede bomber jacket with matte black zipper.",
+    "originalPrice": 1099,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Camel Tan"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.9
   }
 ];
 

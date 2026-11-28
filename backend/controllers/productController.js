@@ -41,7 +41,7 @@ exports.remove = async (req, res) => {
 };
 function clean(b) {
   const o = {};
-  for (const k of ["name","description","price","originalPrice","category","image","images","brand","sizes","colors","stock","featured","active","rating"]) if (b[k] !== undefined) o[k] = b[k];
+  for (const k of ["name","description","price","originalPrice","category","gender","image","images","brand","sizes","colors","stock","featured","active","rating"]) if (b[k] !== undefined) o[k] = b[k];
   if (o.price !== undefined) o.price = Number(o.price);
   if (o.stock !== undefined) o.stock = Number(o.stock);
   if (o.originalPrice !== undefined && o.originalPrice !== null && o.originalPrice !== "") o.originalPrice = Number(o.originalPrice);

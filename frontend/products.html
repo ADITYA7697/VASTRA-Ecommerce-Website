@@ -11,7 +11,7 @@
     <title>Shop | VASTRA</title>
 
     <link rel="stylesheet"
-          href="css/style.css?v=vastra-cartfix-20261101-v5">
+          href="css/style.css?v=vastra-v3-20261128">
 
 </head>
 
@@ -70,11 +70,16 @@
         </div>
 
 
-        <input
-            type="text"
-            id="searchInput"
-            placeholder="Search T-shirts, hoodies, jeans, bags..."
-        >
+        <div class="search-box">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search men, women, sweaters, hoodies, lowers, dresses..."
+                autocomplete="off"
+            >
+            <button type="button" id="clearSearchBtn" class="search-clear" aria-label="Clear search" hidden>×</button>
+        </div>
 
     </div>
 
@@ -86,6 +91,8 @@
             data-category="all">
             All
         </button>
+
+        <button class="filter-btn filter-btn-winter" data-category="winter">❄️ Winter</button>
 
         <button class="filter-btn" data-category="clothing">Clothing</button>
 
@@ -101,6 +108,40 @@
 
     </div>
 
+    <div class="shop-toolbar" aria-label="Filter and sort products">
+        <div class="toolbar-group">
+            <span class="toolbar-label">Gender</span>
+            <div class="gender-pills" role="group" aria-label="Filter by gender">
+                <button type="button" class="gender-btn active" data-gender="all">All</button>
+                <button type="button" class="gender-btn" data-gender="men">Men</button>
+                <button type="button" class="gender-btn" data-gender="women">Women</button>
+                <button type="button" class="gender-btn" data-gender="unisex">Unisex</button>
+            </div>
+        </div>
+        <div class="toolbar-controls">
+            <label class="toolbar-select">
+                <span>Price</span>
+                <select id="priceFilter" aria-label="Filter by price range">
+                    <option value="all">All Prices</option>
+                    <option value="0-499">Under ₹500</option>
+                    <option value="500-699">₹500 – ₹699</option>
+                    <option value="700-999">₹700 – ₹999</option>
+                </select>
+            </label>
+            <label class="toolbar-select">
+                <span>Sort</span>
+                <select id="sortFilter" aria-label="Sort products">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                    <option value="discount-desc">Discount: High to Low</option>
+                </select>
+            </label>
+            <span id="resultCount" class="result-count"></span>
+            <button type="button" id="resetFiltersBtn" class="reset-filters-btn" hidden>Reset</button>
+        </div>
+    </div>
+
 
     <div
         class="product-grid"
@@ -110,7 +151,7 @@
 </main>
 
 
-<script src="js/products.js?v=vastra-prices-20261102"></script>
-<script src="js/script.js?v=vastra-auth-cart-fix-20261128"></script>
+<script src="js/products.js?v=vastra-v3-20261128"></script>
+<script src="js/script.js?v=vastra-v3-20261128"></script>
 </body>
 </html>

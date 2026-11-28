@@ -48,6 +48,16 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
   const PLACEHOLDER_IMAGE = assetPath("product-placeholder.svg");
   const localImageFor = p => {
     const n = String(p?.name || '').toLowerCase();
+    if (n.includes('turtleneck') || n.includes('waffle-knit') || n.includes('mock-neck') || n.includes('thermal')) return assetPath('winter-turtleneck-sweater.jpg');
+    if (n.includes('cardigan') || n.includes('v-neck wool')) return assetPath('winter-cardigan.jpg');
+    if (n.includes('sweater') || n.includes('fisherman') || n.includes('cable-knit')) return assetPath('winter-cable-sweater.jpg');
+    if (n.includes('puffer') || n.includes('parka') || n.includes('gilet')) return assetPath('winter-puffer-jacket.jpg');
+    if (n.includes('overcoat') || n.includes('trench')) return assetPath('winter-wool-overcoat.jpg');
+    if (n.includes('varsity') || n.includes('shacket')) return assetPath('winter-varsity-jacket.jpg');
+    if (n.includes('polar fleece') || n.includes('teddy fleece') || n.includes('thermal fleece')) return assetPath('winter-fleece-pullover.jpg');
+    if (n.includes('sherpa') || n.includes('heavy zip hoodie')) return assetPath('winter-zip-hoodie.jpg');
+    if (n.includes('scarf') || n.includes('muffler') || n.includes('gloves') || n.includes('thermal knit beanie')) return assetPath('winter-scarf-beanie.jpg');
+    if (n.includes('forest fleece hoodie') || n.includes('winter hoodie') || n.includes('thermal brushed pullover hoodie')) return assetPath('winter-oversized-hoodie.jpg');
     if (n.includes('t-shirt') || n.includes('tshirt') || n.includes('tee')) return assetPath('product-tshirt.jpg');
     if (n.includes('hoodie') || n.includes('beanie')) return assetPath('product-hoodie.jpg');
     if (n.includes('jean')) return assetPath('product-jeans.jpg');
@@ -78,16 +88,26 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
   // Prefer bundled local product photography for known catalog items. Database image URLs
   // can point to old Live Server/file paths and break on localhost:5000.
   const imageOf = p => {
+    const explicit = normalizeImage(p.image) || normalizeImage(Array.isArray(p.images) ? p.images[0] : '');
+    if (explicit && /^assets\//i.test(explicit)) return explicit;
     const local = localImageFor(p);
     if (local && local !== PLACEHOLDER_IMAGE) return local;
-    return normalizeImage(p.image) || normalizeImage(Array.isArray(p.images) ? p.images[0] : '') || PLACEHOLDER_IMAGE;
+    return explicit || PLACEHOLDER_IMAGE;
   };
   const imageErrorHandler = "const placeholder='assets/product-placeholder.svg';const fallback=this.dataset.fallback||placeholder;if(!this.dataset.fallbackTried&&this.src!==new URL(fallback,document.baseURI).href){this.dataset.fallbackTried='1';this.src=fallback;}else{this.onerror=null;if(!this.dataset.placeholderTried&&this.src!==new URL(placeholder,document.baseURI).href){this.dataset.placeholderTried='1';this.src=placeholder;}}";
-  const productCard = p => `<article class="product-card">
+  const discountPct = p => {
+    const price = Number(p?.price || 0), orig = Number(p?.originalPrice || 0);
+    return orig > price && price > 0 ? Math.round(((orig - price) / orig) * 100) : 0;
+  };
+  const productCard = p => {
+    const off = discountPct(p);
+    return `<article class="product-card">
     <div class="product-image-box"><a href="product.html?id=${encodeURIComponent(getId(p))}"><img src="${safe(imageOf(p))}" data-fallback="${safe(localImageFor(p))}" alt="${safe(p.name)}" loading="lazy" onerror="${imageErrorHandler}"></a>
+    ${off >= 5 ? `<span class="discount-badge">${off}% OFF</span>` : ""}
     <button class="wishlist ${isWished(getId(p)) ? "is-wishlisted" : ""}" data-product-id="${safe(getId(p))}" aria-label="Toggle wishlist"><span>${isWished(getId(p)) ? "♥" : "♡"}</span></button></div>
     <div class="product-info"><span class="product-category">${safe(p.category)}</span><h3><a href="product.html?id=${encodeURIComponent(getId(p))}">${safe(p.name)}</a></h3>
-    <p class="product-description">${safe(p.description || "")}</p><div class="product-bottom"><strong>₹${money(p.price)}</strong><button class="small-btn add-cart" data-id="${safe(getId(p))}">Add to Cart</button></div></div></article>`;
+    <p class="product-description">${safe(p.description || "")}</p><div class="product-bottom"><div class="price-wrap"><strong>₹${money(p.price)}</strong>${off >= 5 ? `<span class="mrp-strike">₹${money(p.originalPrice)}</span>` : ""}</div><button class="small-btn add-cart" data-id="${safe(getId(p))}">Add to Cart</button></div></div></article>`;
+  };
   function isWished(id) { return wishlist.some(x => String(x) === String(id)); }
   async function loadCatalog() {
     try {
@@ -99,27 +119,82 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     } catch (e) { console.warn("VASTRA API unavailable; using demo catalog:", e.message); }
     currentProducts = catalog;
     renderProducts();
+    renderWinterShowcase();
     renderFeatured();
     renderProductDetail();
     renderWishlist();
     if (!$("cartItems")) updateCartCount();
   }
+  const SEARCH_SYNONYMS = {
+    lower: ["lower", "lowers", "jogger", "joggers", "trouser", "trousers", "sweatpants", "pant", "pants", "track"],
+    lowers: ["lower", "lowers", "jogger", "joggers", "trouser", "trousers", "sweatpants", "pant", "pants", "track"],
+    pant: ["pant", "pants", "trouser", "trousers", "jogger", "joggers", "lower", "lowers", "jeans", "chino"],
+    pants: ["pant", "pants", "trouser", "trousers", "jogger", "joggers", "lower", "lowers", "jeans", "chino"],
+    ladies: ["women", "womens", "dress", "skirt", "cardigan"],
+    girls: ["women", "womens", "dress", "skirt", "cardigan"],
+    female: ["women", "womens"],
+    mens: ["men", "mens"],
+    male: ["men", "mens"],
+    boys: ["men", "mens"],
+    coat: ["coat", "overcoat", "trench", "blazer", "jacket"],
+    winterwear: ["winter", "sweater", "hoodie", "puffer", "fleece", "overcoat", "cardigan"]
+  };
+  function matchesSearch(p, query) {
+    if (!query) return true;
+    const hay = `${p.name || ""} ${p.category || ""} ${p.gender || ""} ${p.description || ""} ${(p.colors || []).join(" ")}`.toLowerCase();
+    const tokens = query.split(/\s+/).filter(Boolean);
+    return tokens.every(tok => {
+      const alts = SEARCH_SYNONYMS[tok];
+      return alts ? alts.some(a => hay.includes(a)) : hay.includes(tok);
+    });
+  }
   function renderProducts() {
     const grid = $("productGrid"); if (!grid) return;
-    const search = ($("searchInput")?.value || "").trim().toLowerCase();
+    const searchInput = $("searchInput");
+    const search = (searchInput?.value || "").trim().toLowerCase();
+    const clearBtn = $("clearSearchBtn");
+    if (clearBtn) clearBtn.hidden = !search;
     const params = new URLSearchParams(location.search);
     const requested = (params.get("category") || "all").toLowerCase();
     const activeButton = document.querySelector(".filter-btn.active");
     const category = activeButton?.dataset.category || requested;
-    const filtered = catalog.filter(p => {
-      const text = `${p.name} ${p.category} ${p.description || ""}`.toLowerCase();
+    const activeGenderBtn = document.querySelector(".gender-btn.active");
+    const gender = (activeGenderBtn?.dataset.gender || params.get("gender") || "all").toLowerCase();
+    const priceRange = $("priceFilter")?.value || "all";
+    const sortBy = $("sortFilter")?.value || "featured";
+
+    let filtered = catalog.filter(p => {
       const c = String(p.category || "").toLowerCase();
+      const g = String(p.gender || "unisex").toLowerCase();
+      const price = Number(p.price || 0);
       const categoryOk = category === "all" || c === category ||
         (category === "fashion" && c === "clothing") ||
         (category === "clothing" && ["men","women","fashion"].includes(c));
-      return categoryOk && text.includes(search);
+      const genderOk = gender === "all" || g === gender;
+      let priceOk = true;
+      if (priceRange === "0-499") priceOk = price < 500;
+      else if (priceRange === "500-699") priceOk = price >= 500 && price < 700;
+      else if (priceRange === "700-999") priceOk = price >= 700 && price <= 999;
+      return categoryOk && genderOk && priceOk && matchesSearch(p, search);
     });
-    grid.innerHTML = filtered.length ? filtered.map(productCard).join("") : `<div class="empty-products"><h2>No products found</h2><p>Try a different search or category.</p></div>`;
+
+    if (sortBy === "price-asc") filtered = filtered.slice().sort((a, b) => Number(a.price) - Number(b.price));
+    else if (sortBy === "price-desc") filtered = filtered.slice().sort((a, b) => Number(b.price) - Number(a.price));
+    else if (sortBy === "discount-desc") filtered = filtered.slice().sort((a, b) => discountPct(b) - discountPct(a));
+
+    const countEl = $("resultCount");
+    if (countEl) countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "item" : "items"}`;
+    const resetBtn = $("resetFiltersBtn");
+    if (resetBtn) resetBtn.hidden = !(category !== "all" || gender !== "all" || priceRange !== "all" || sortBy !== "featured" || search);
+
+    grid.innerHTML = filtered.length ? filtered.map(productCard).join("") : `<div class="empty-products"><h2>No matching products found</h2><p>Try adjusting your gender, price range, or search keywords.</p></div>`;
+  }
+  function renderWinterShowcase() {
+    const grid = $("winterProducts"); if (!grid) return;
+    const winterItems = catalog.filter(p => String(p.category || "").toLowerCase() === "winter");
+    const featuredWinter = winterItems.filter(p => p.featured);
+    const pick = (featuredWinter.length >= 8 ? featuredWinter : [...featuredWinter, ...winterItems.filter(p => !p.featured)]).slice(0, 8);
+    grid.innerHTML = pick.map(productCard).join("");
   }
   async function renderFeatured() {
     const grid = $("featuredProducts"); if (!grid) return;
@@ -483,7 +558,7 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
   async function renderOrders() {
     const box=$("ordersList");if(!box)return;
     if(!token()){box.innerHTML=`<div class="empty-products"><h2>Login to view your orders</h2><a class="btn" href="login.html">Customer Login</a></div>`;return;}
-    try{const data=await request("/orders/my-orders");const orders=data.orders||[];const cancelReasons=[["changed_mind","Changed my mind"],["ordered_by_mistake","Ordered by mistake"],["found_better_price","Found a better price"],["delivery_too_slow","Delivery is taking too long"],["wrong_address","Wrong address / details"],["payment_issue","Payment issue"],["other","Other"]];box.innerHTML=orders.length?orders.map(o=>{const rr=o.returnRequest||{};const deliveredAt=o.deliveredAt||o.updatedAt||o.createdAt;const cr=o.cancellation||{};const cancellable=["placed","confirmed","processing"].includes(o.status);const online=o.paymentMethod==="razorpay";const cancelUi=cancellable?`<div class="cancel-panel"><details><summary>Cancel this order</summary><form class="return-form cancel-form" data-cancel-order="${safe(o._id)}"><label>Reason for cancellation<select name="reason" required><option value="">Choose a reason</option>${cancelReasons.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></label><label>Additional details (optional)<textarea name="note" maxlength="500" rows="2" placeholder="Tell us a little more"></textarea></label><button class="btn danger-btn" type="submit">Confirm Cancellation</button></form><p class="cancel-note">${online?"Free cancellation until your order ships. You will get a full refund to your original payment method within 5–7 business days.":"Free cancellation until your order ships. Nothing is charged for Cash on Delivery orders."}</p></details></div>`:o.status==="cancelled"?`<div class="cancel-panel cancelled"><strong>Order cancelled</strong><p>${cr.cancelledAt?`${cr.cancelledBy==="admin"?"Cancelled by VASTRA":"Cancelled by you"} on ${new Date(cr.cancelledAt).toLocaleDateString("en-IN")}`:"This order was cancelled."}${(cancelReasons.find(x=>x[0]===cr.reason)||[])[1]&&cr.cancelledBy!=="admin"?` · Reason: ${(cancelReasons.find(x=>x[0]===cr.reason))[1]}`:""}</p><p>${online?(o.paymentStatus==="refunded"?`Refund of ₹${money(o.total)} has been initiated to your original payment method. It can take 5–7 business days to show up.`:`Your refund of ₹${money(o.total)} is being processed and will reach your original payment method within 5–7 business days. Contact Support if it takes longer.`):"No payment was collected, so no refund is needed."}</p></div>`:"";const returnEligible=o.status==="delivered"&&((Date.now()-new Date(deliveredAt).getTime())/86400000)<=7&&!rr.requested;return `<article class="order-card"><div class="order-card-top"><div><span class="order-id">Order #${safe(String(o._id).slice(-10).toUpperCase())}</span><h3>${(o.items||[]).length} item(s) · ₹${money(o.total)}</h3><small>Placed: ${new Date(o.createdAt).toLocaleString("en-IN")}</small></div><span class="order-status" data-status="${safe(o.status)}">${safe(o.status)}</span></div><div class="order-card-bottom"><span>Payment: ${safe(o.paymentMethod).toUpperCase()} · ${o.status==="cancelled"&&o.paymentMethod!=="razorpay"?"not charged":safe(o.paymentStatus||"pending")}</span><a class="btn secondary-btn" href="order-success.html?order=${encodeURIComponent(o._id)}">View details</a></div>${o.status==="delivered"?`<div class="return-panel"><strong>7-day return policy</strong><p>${rr.requested?`Return status: ${safe(rr.status||"requested").replace("_"," ")}`:returnEligible?"Eligible for return within 7 days of delivery.":"The 7-day return window has ended."}</p>${returnEligible?`<form class="return-form" data-return-order="${safe(o._id)}"><label>Return reason<select name="reason" required><option value="">Choose a reason</option><option value="wrong_item">Wrong item received</option><option value="damaged_item">Damaged item</option><option value="size_issue">Size/fit issue</option><option value="not_as_described">Not as described</option><option value="other">Other</option></select></label><label>Additional details (optional)<textarea name="note" maxlength="500" rows="2" placeholder="Tell us a little more"></textarea></label><button class="btn" type="submit">Request Return</button></form>`:""}</div>`:(o.status!=="cancelled"?`<p class="return-note">↩ 7-day easy returns after delivery</p>`:"")}${cancelUi}</article>`}).join(""):`<div class="empty-products"><h2>No orders yet</h2><p>Your orders will appear here after checkout.</p><a class="btn" href="products.html">Start shopping</a></div>`;
+    try{const data=await request("/orders/my-orders");const orders=data.orders||[];const cancelReasons=[["changed_mind","Changed my mind"],["ordered_by_mistake","Ordered by mistake"],["found_better_price","Found a better price"],["delivery_too_slow","Delivery is taking too long"],["wrong_address","Wrong address / details"],["payment_issue","Payment issue"],["other","Other"]];box.innerHTML=orders.length?orders.map(o=>{const rr=o.returnRequest||{};const deliveredAt=o.deliveredAt||o.updatedAt||o.createdAt;const cr=o.cancellation||{};const cancellable=["placed","confirmed","processing"].includes(o.status);const online=o.paymentMethod==="razorpay";const cancelUi=cancellable?`<div class="cancel-panel"><details><summary>✕ Cancel this order</summary><form class="return-form cancel-form" data-cancel-order="${safe(o._id)}"><label>Reason for cancellation<select name="reason" required><option value="">Choose a reason</option>${cancelReasons.map(([v,t])=>`<option value="${v}">${t}</option>`).join("")}</select></label><label>Additional details (optional)<textarea name="note" maxlength="500" rows="2" placeholder="Tell us a little more"></textarea></label><button class="btn danger-btn" type="submit">Confirm Cancellation</button></form><p class="cancel-note">${online?"Free cancellation until your order ships. You will get a full refund to your original payment method within 5–7 business days.":"Free cancellation until your order ships. Nothing is charged for Cash on Delivery orders."}</p></details></div>`:o.status==="cancelled"?`<div class="cancel-panel cancelled"><strong>Order cancelled</strong><p>${cr.cancelledAt?`${cr.cancelledBy==="admin"?"Cancelled by VASTRA":"Cancelled by you"} on ${new Date(cr.cancelledAt).toLocaleDateString("en-IN")}`:"This order was cancelled."}${(cancelReasons.find(x=>x[0]===cr.reason)||[])[1]&&cr.cancelledBy!=="admin"?` · Reason: ${(cancelReasons.find(x=>x[0]===cr.reason))[1]}`:""}</p><p>${online?(o.paymentStatus==="refunded"?`Refund of ₹${money(o.total)} has been initiated to your original payment method. It can take 5–7 business days to show up.`:`Your refund of ₹${money(o.total)} is being processed and will reach your original payment method within 5–7 business days. Contact Support if it takes longer.`):"No payment was collected, so no refund is needed."}</p></div>`:"";const returnEligible=o.status==="delivered"&&((Date.now()-new Date(deliveredAt).getTime())/86400000)<=7&&!rr.requested;return `<article class="order-card"><div class="order-card-top"><div><span class="order-id">Order #${safe(String(o._id).slice(-10).toUpperCase())}</span><h3>${(o.items||[]).length} item(s) · ₹${money(o.total)}</h3><small>Placed: ${new Date(o.createdAt).toLocaleString("en-IN")}</small></div><span class="order-status" data-status="${safe(o.status)}">${safe(o.status)}</span></div><div class="order-card-bottom"><span>Payment: ${safe(o.paymentMethod).toUpperCase()} · ${o.status==="cancelled"&&o.paymentMethod!=="razorpay"?"not charged":safe(o.paymentStatus||"pending")}</span><a class="btn secondary-btn" href="order-success.html?order=${encodeURIComponent(o._id)}">View details</a></div>${o.status==="delivered"?`<div class="return-panel"><strong>7-day return policy</strong><p>${rr.requested?`Return status: ${safe(rr.status||"requested").replace("_"," ")}`:returnEligible?"Eligible for return within 7 days of delivery.":"The 7-day return window has ended."}</p>${returnEligible?`<form class="return-form" data-return-order="${safe(o._id)}"><label>Return reason<select name="reason" required><option value="">Choose a reason</option><option value="wrong_item">Wrong item received</option><option value="damaged_item">Damaged item</option><option value="size_issue">Size/fit issue</option><option value="not_as_described">Not as described</option><option value="other">Other</option></select></label><label>Additional details (optional)<textarea name="note" maxlength="500" rows="2" placeholder="Tell us a little more"></textarea></label><button class="btn" type="submit">Request Return</button></form>`:""}</div>`:(o.status!=="cancelled"?`<p class="return-note">↩ 7-day easy returns after delivery</p>`:"")}${cancelUi}</article>`}).join(""):`<div class="empty-products"><h2>No orders yet</h2><p>Your orders will appear here after checkout.</p><a class="btn" href="products.html">Start shopping</a></div>`;
       box.querySelectorAll("[data-cancel-order]").forEach(form=>form.addEventListener("submit",async e=>{e.preventDefault();if(!confirm("Cancel this order? This cannot be undone."))return;const btn=form.querySelector('button[type="submit"]');btn.disabled=true;try{const fd=new FormData(form);const result=await request(`/orders/${encodeURIComponent(form.dataset.cancelOrder)}/cancel`,{method:"POST",body:JSON.stringify({reason:fd.get("reason"),note:fd.get("note")})});notify(result.message||"Order cancelled");await renderOrders();}catch(err){notify(err.message,true);btn.disabled=false;if(err.status===400||err.status===409)await renderOrders();}}));
       box.querySelectorAll("[data-return-order]").forEach(form=>form.addEventListener("submit",async e=>{e.preventDefault();const btn=form.querySelector('button[type="submit"]');btn.disabled=true;try{const fd=new FormData(form);const result=await request(`/orders/${encodeURIComponent(form.dataset.returnOrder)}/return`,{method:"POST",body:JSON.stringify({reason:fd.get("reason"),note:fd.get("note")})});notify(result.message||"Return request submitted");await renderOrders();}catch(err){notify(err.message,true);btn.disabled=false;}}));}
     catch(e){box.innerHTML=`<p class="form-message error">${safe(e.message)}</p>`;}
@@ -491,10 +566,22 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
   async function renderSuccess() {
     const box=$("successOrder");if(!box)return;
     let order=read("vastraLastOrder",null);
+    if(!order){try{order=JSON.parse(sessionStorage.getItem("vastraLastOrder")||"null");}catch{}}
     const id=new URLSearchParams(location.search).get("order");
     if(id&&token()){try{const d=await request(`/orders/${encodeURIComponent(id)}`);order=d.order;}catch{}}
-    if(!order){box.innerHTML=`<h2>Order confirmation not found</h2><a class="btn" href="products.html">Back to shop</a>`;return;}
-    const cancelled=order.status==="cancelled";box.innerHTML=`<div class="success-icon${cancelled?" cancelled":""}">${cancelled?"✕":"✓"}</div><p class="eyebrow">${cancelled?"ORDER CANCELLED":"ORDER CONFIRMED"}</p><h1>${cancelled?"Order cancelled":"Thank you!"}</h1><p>Your order <strong>${safe(order._id||order.id)}</strong> ${cancelled?`has been cancelled.${order.paymentMethod==="razorpay"?" Refund details are on the My Orders page.":""}`:"has been placed."}</p><div class="success-summary"><div><span>Total</span><strong>₹${money(order.total)}</strong></div><div><span>Payment</span><strong>${safe(order.paymentMethod)==="razorpay"?"Online payment":"Cash on Delivery"}</strong></div><div><span>Status</span><strong>${safe(order.status||"confirmed")}</strong></div></div><div class="success-actions"><a class="btn" href="orders.html">View My Orders</a><a class="btn secondary-btn" href="products.html">Continue Shopping</a></div>`;
+    if(!order){box.innerHTML=`<h2>Order confirmation not found</h2><p>We could not find this order summary.</p><div class="success-actions"><a class="btn" href="orders.html">View My Orders</a><a class="btn secondary-btn" href="products.html">Back to shop</a></div>`;return;}
+    const cancelled=order.status==="cancelled";
+    const status=String(order.status||"confirmed").toLowerCase();
+    const shortId=String(order._id||order.id||"").slice(-10).toUpperCase();
+    const created=order.createdAt?new Date(order.createdAt):new Date();
+    const etaStart=new Date(created.getTime()+4*86400000).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+    const etaEnd=new Date(created.getTime()+6*86400000).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+    const stepRank=status==="delivered"?4:status==="shipped"?3:status==="processing"?2:1;
+    const trackerHtml=cancelled?"":`<div class="order-tracker" aria-label="Order progress">${["Order Placed","Packed","Shipped","Delivered"].map((label,idx)=>`<div class="tracker-step${idx+1<=stepRank?" is-done":""}"><span>${idx+1<=stepRank?"✓":idx+1}</span><small>${label}</small></div>`).join("")}</div>`;
+    const addr=order.shippingAddress;
+    const addrHtml=addr?`<div class="success-detail-card"><p class="eyebrow">DELIVERY ADDRESS</p><strong>${safe(addr.name||"")}</strong><p>${safe([addr.line1,addr.city,addr.state,addr.postalCode].filter(Boolean).join(", "))}</p>${addr.phone?`<small>Phone: ${safe(addr.phone)}</small>`:""}</div>`:"";
+    const itemsList=Array.isArray(order.items)&&order.items.length?`<div class="success-items"><p class="eyebrow">ITEMS IN YOUR ORDER (${order.items.length})</p>${order.items.map(it=>{const nm=it.name||it.product?.name||"Product";const img=imageOf({name:nm,image:it.image||it.product?.image});return `<div class="success-item-row"><img src="${safe(img)}" alt="${safe(nm)}" onerror="${imageErrorHandler}"><div><strong>${safe(nm)}</strong><small>Qty ${Number(it.quantity||1)}${it.size?` · Size ${safe(it.size)}`:""}</small></div><strong>₹${money(Number(it.price||0)*Number(it.quantity||1))}</strong></div>`;}).join("")}</div>`:"";
+    box.innerHTML=`<div class="success-hero-band${cancelled?" is-cancelled":""}"><div class="success-icon${cancelled?" cancelled":""}">${cancelled?"✕":"✓"}</div><span class="success-order-pill">ORDER #${safe(shortId)}</span><h1>${cancelled?"Order Cancelled":"Order Confirmed!"}</h1><p>${cancelled?`Your order has been cancelled.${order.paymentMethod==="razorpay"?" Any online refund will be processed within 5–7 business days.":""}`:`Thank you for shopping with VASTRA. Estimated delivery between <strong>${etaStart} – ${etaEnd}</strong>.`}</p></div>${trackerHtml}<div class="success-summary-grid"><div><span>Total Payable</span><strong>₹${money(order.total)}</strong></div><div><span>Payment Mode</span><strong>${safe(order.paymentMethod)==="razorpay"?"Paid Online":"Cash on Delivery"}</strong></div><div><span>Order Status</span><strong class="status-cap">${safe(status)}</strong></div><div><span>Placed On</span><strong>${created.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}</strong></div></div>${addrHtml}${itemsList}<div class="success-actions"><a class="btn" href="orders.html">Track &amp; Manage Orders →</a><a class="btn secondary-btn" href="products.html">Continue Shopping</a></div>`;
   }
   // Fills the dashboard numbers and the "Saved for later" / "Recent orders" previews on profile.html.
   async function fillProfileActivity(u) {
@@ -584,8 +671,21 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
       const wish=e.target.closest(".wishlist");if(wish){e.preventDefault();toggleWishlist(wish.dataset.productId||wish.dataset.id);}
       const action=e.target.closest("[data-cart-action]");if(action)cartAction(action.dataset.cartAction,action.dataset.id);
       const filter=e.target.closest(".filter-btn");if(filter){document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b===filter));renderProducts();}
+      const gbtn=e.target.closest(".gender-btn");if(gbtn){document.querySelectorAll(".gender-btn").forEach(b=>b.classList.toggle("active",b===gbtn));renderProducts();}
     });
-    $("searchInput")?.addEventListener("input",renderProducts);
+    let searchTimer;
+    $("searchInput")?.addEventListener("input",()=>{clearTimeout(searchTimer);searchTimer=setTimeout(renderProducts,120);});
+    $("clearSearchBtn")?.addEventListener("click",()=>{const inp=$("searchInput");if(inp){inp.value="";inp.focus();}renderProducts();});
+    $("priceFilter")?.addEventListener("change",renderProducts);
+    $("sortFilter")?.addEventListener("change",renderProducts);
+    $("resetFiltersBtn")?.addEventListener("click",()=>{
+      document.querySelectorAll(".filter-btn").forEach(b=>b.classList.toggle("active",b.dataset.category==="all"));
+      document.querySelectorAll(".gender-btn").forEach(b=>b.classList.toggle("active",b.dataset.gender==="all"));
+      if($("priceFilter"))$("priceFilter").value="all";
+      if($("sortFilter"))$("sortFilter").value="featured";
+      if($("searchInput"))$("searchInput").value="";
+      renderProducts();
+    });
     document.querySelectorAll("[data-logout],.logout-button").forEach(b=>b.addEventListener("click",logout));
     const supportForm = $("supportForm");
     if (supportForm && !supportForm.dataset.bound) {

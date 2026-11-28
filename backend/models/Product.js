@@ -6,6 +6,7 @@ const schema = new mongoose.Schema({
   price: { type: Number, required: true, min: 0, max: [999, "Price must be under ₹1000."] },
   originalPrice: { type: Number, min: 0, max: [1500, "MRP cannot be more than ₹1500."], default: null },
   category: { type: String, required: true, trim: true, index: true },
+  gender: { type: String, enum: ["men", "women", "unisex"], default: "unisex", index: true },
   image: { type: String, default: "" },
   images: [{ type: String }],
   brand: { type: String, default: "VASTRA" },
