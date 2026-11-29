@@ -5,7 +5,7 @@ const Product = require("./models/Product");
 const products = [
   {
     "name": "Essential Cotton T-Shirt",
-    "price": 599,
+    "price": 577,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-tshirt.jpg",
@@ -32,7 +32,7 @@ const products = [
   },
   {
     "name": "Relaxed Premium Hoodie",
-    "price": 1399,
+    "price": 1385,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-hoodie.jpg",
@@ -59,7 +59,7 @@ const products = [
   },
   {
     "name": "Straight Fit Denim Jeans",
-    "price": 1499,
+    "price": 1462,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-jeans.jpg",
@@ -86,7 +86,7 @@ const products = [
   },
   {
     "name": "Oxford Casual Shirt",
-    "price": 1179,
+    "price": 1154,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-shirt.jpg",
@@ -113,7 +113,7 @@ const products = [
   },
   {
     "name": "Minimal Utility Jacket",
-    "price": 1799,
+    "price": 1770,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-bomber.jpg",
@@ -140,7 +140,7 @@ const products = [
   },
   {
     "name": "Everyday Crewneck Sweatshirt",
-    "price": 1179,
+    "price": 1154,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-sweatshirt.jpg",
@@ -167,7 +167,7 @@ const products = [
   },
   {
     "name": "Linen Blend Summer Shirt",
-    "price": 1099,
+    "price": 1077,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-linen-shirt.jpg",
@@ -194,7 +194,7 @@ const products = [
   },
   {
     "name": "Wide-Leg Casual Trousers",
-    "price": 1249,
+    "price": 1231,
     "category": "clothing",
     "gender": "women",
     "image": "assets/product-trousers.jpg",
@@ -221,7 +221,7 @@ const products = [
   },
   {
     "name": "Classic White Sneakers",
-    "price": 1399,
+    "price": 1385,
     "category": "shoes",
     "gender": "unisex",
     "image": "assets/product-white-sneakers.jpg",
@@ -249,7 +249,7 @@ const products = [
   },
   {
     "name": "Retro Street Sneakers",
-    "price": 1499,
+    "price": 1462,
     "category": "shoes",
     "gender": "unisex",
     "image": "assets/product-retro-sneakers.jpg",
@@ -277,7 +277,7 @@ const products = [
   },
   {
     "name": "Structured Everyday Backpack",
-    "price": 1179,
+    "price": 1154,
     "category": "bags",
     "gender": "unisex",
     "image": "assets/product-backpack.jpg",
@@ -301,7 +301,7 @@ const products = [
   },
   {
     "name": "Minimal Crossbody Bag",
-    "price": 999,
+    "price": 1000,
     "category": "bags",
     "gender": "women",
     "image": "assets/product-crossbody.jpg",
@@ -325,7 +325,7 @@ const products = [
   },
   {
     "name": "Modern Black Sunglasses",
-    "price": 949,
+    "price": 923,
     "category": "eyewear",
     "gender": "unisex",
     "image": "assets/product-sunglasses.jpg",
@@ -348,7 +348,7 @@ const products = [
   },
   {
     "name": "Everyday Optical Frames",
-    "price": 949,
+    "price": 923,
     "category": "eyewear",
     "gender": "unisex",
     "image": "assets/product-glasses.jpg",
@@ -372,7 +372,7 @@ const products = [
   },
   {
     "name": "Classic Leather-Look Belt",
-    "price": 629,
+    "price": 615,
     "category": "accessories",
     "gender": "men",
     "image": "assets/product-belt.jpg",
@@ -399,7 +399,7 @@ const products = [
   },
   {
     "name": "Ribbed Knit Beanie",
-    "price": 389,
+    "price": 384,
     "category": "accessories",
     "gender": "unisex",
     "image": "assets/winter-scarf-beanie.jpg",
@@ -423,7 +423,7 @@ const products = [
   },
   {
     "name": "Minimal Everyday Tote",
-    "price": 779,
+    "price": 769,
     "category": "bags",
     "gender": "women",
     "image": "assets/product-tote.jpg",
@@ -447,7 +447,7 @@ const products = [
   },
   {
     "name": "Lightweight Bomber Jacket",
-    "price": 1899,
+    "price": 1847,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-bomber.jpg",
@@ -474,7 +474,7 @@ const products = [
   },
   {
     "name": "Basic Round Neck Tee",
-    "price": 469,
+    "price": 461,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-tshirt.jpg",
@@ -502,7 +502,7 @@ const products = [
   },
   {
     "name": "Printed Graphic T-Shirt",
-    "price": 499,
+    "price": 500,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-tshirt.jpg",
@@ -529,7 +529,7 @@ const products = [
   },
   {
     "name": "Cotton Casual Shirt",
-    "price": 949,
+    "price": 923,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-shirt.jpg",
@@ -556,7 +556,7 @@ const products = [
   },
   {
     "name": "Lightweight Zip Hoodie",
-    "price": 1179,
+    "price": 1154,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-hoodie.jpg",
@@ -583,7 +583,7 @@ const products = [
   },
   {
     "name": "Slim Fit Denim Jeans",
-    "price": 1399,
+    "price": 1385,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-jeans.jpg",
@@ -610,7 +610,7 @@ const products = [
   },
   {
     "name": "Casual Jogger Trousers",
-    "price": 949,
+    "price": 923,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-trousers.jpg",
@@ -637,7 +637,7 @@ const products = [
   },
   {
     "name": "Everyday Canvas Sneakers",
-    "price": 999,
+    "price": 1000,
     "category": "shoes",
     "gender": "unisex",
     "image": "assets/product-white-sneakers.jpg",
@@ -664,7 +664,7 @@ const products = [
   },
   {
     "name": "Mini Sling Crossbody Bag",
-    "price": 779,
+    "price": 769,
     "category": "bags",
     "gender": "women",
     "image": "assets/product-crossbody.jpg",
@@ -688,7 +688,7 @@ const products = [
   },
   {
     "name": "Daily Canvas Tote",
-    "price": 549,
+    "price": 538,
     "category": "bags",
     "gender": "women",
     "image": "assets/product-tote.jpg",
@@ -712,7 +712,7 @@ const products = [
   },
   {
     "name": "Round Frame Sunglasses",
-    "price": 699,
+    "price": 692,
     "category": "eyewear",
     "gender": "unisex",
     "image": "assets/product-sunglasses.jpg",
@@ -735,7 +735,7 @@ const products = [
   },
   {
     "name": "Everyday Reversible Belt",
-    "price": 549,
+    "price": 538,
     "category": "accessories",
     "gender": "men",
     "image": "assets/product-belt.jpg",
@@ -761,7 +761,7 @@ const products = [
   },
   {
     "name": "Classic Cotton Polo T-Shirt",
-    "price": 699,
+    "price": 692,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-tshirt.jpg",
@@ -788,7 +788,7 @@ const products = [
   },
   {
     "name": "Slim Chino Trousers",
-    "price": 1249,
+    "price": 1231,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-trousers.jpg",
@@ -816,7 +816,7 @@ const products = [
   },
   {
     "name": "Mini Everyday Backpack",
-    "price": 999,
+    "price": 1000,
     "category": "bags",
     "gender": "unisex",
     "image": "assets/product-backpack.jpg",
@@ -840,7 +840,7 @@ const products = [
   },
   {
     "name": "Oversized Drop-Shoulder Tee",
-    "price": 719,
+    "price": 692,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-tshirt.jpg",
@@ -867,7 +867,7 @@ const products = [
   },
   {
     "name": "V-Neck Cotton Tee",
-    "price": 499,
+    "price": 500,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-tshirt.jpg",
@@ -894,7 +894,7 @@ const products = [
   },
   {
     "name": "Striped Casual Shirt",
-    "price": 989,
+    "price": 962,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-shirt.jpg",
@@ -921,7 +921,7 @@ const products = [
   },
   {
     "name": "Checked Flannel Shirt",
-    "price": 1099,
+    "price": 1077,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-shirt.jpg",
@@ -948,7 +948,7 @@ const products = [
   },
   {
     "name": "Half Sleeve Linen Shirt",
-    "price": 999,
+    "price": 1000,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-linen-shirt.jpg",
@@ -975,7 +975,7 @@ const products = [
   },
   {
     "name": "Pullover Fleece Hoodie",
-    "price": 1349,
+    "price": 1308,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-hoodie.jpg",
@@ -1002,7 +1002,7 @@ const products = [
   },
   {
     "name": "Basic Crew Sweatshirt",
-    "price": 999,
+    "price": 1000,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-sweatshirt.jpg",
@@ -1029,7 +1029,7 @@ const products = [
   },
   {
     "name": "Tapered Fit Jeans",
-    "price": 1399,
+    "price": 1385,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-jeans.jpg",
@@ -1057,7 +1057,7 @@ const products = [
   },
   {
     "name": "Cargo Pocket Trousers",
-    "price": 1349,
+    "price": 1308,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-trousers.jpg",
@@ -1085,7 +1085,7 @@ const products = [
   },
   {
     "name": "Track Pants Joggers",
-    "price": 849,
+    "price": 846,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-trousers.jpg",
@@ -1112,7 +1112,7 @@ const products = [
   },
   {
     "name": "Light Windcheater Jacket",
-    "price": 1329,
+    "price": 1308,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-bomber.jpg",
@@ -1139,7 +1139,7 @@ const products = [
   },
   {
     "name": "Low-Top Canvas Shoes",
-    "price": 949,
+    "price": 923,
     "category": "shoes",
     "gender": "unisex",
     "image": "assets/product-white-sneakers.jpg",
@@ -1167,7 +1167,7 @@ const products = [
   },
   {
     "name": "Slip-On Casual Sneakers",
-    "price": 1179,
+    "price": 1154,
     "category": "shoes",
     "gender": "unisex",
     "image": "assets/product-retro-sneakers.jpg",
@@ -1195,7 +1195,7 @@ const products = [
   },
   {
     "name": "Laptop Backpack 20L",
-    "price": 1399,
+    "price": 1385,
     "category": "bags",
     "gender": "unisex",
     "image": "assets/product-backpack.jpg",
@@ -1219,7 +1219,7 @@ const products = [
   },
   {
     "name": "Printed Shopper Tote",
-    "price": 549,
+    "price": 538,
     "category": "bags",
     "gender": "women",
     "image": "assets/product-tote.jpg",
@@ -1243,7 +1243,7 @@ const products = [
   },
   {
     "name": "Aviator Sunglasses",
-    "price": 779,
+    "price": 769,
     "category": "eyewear",
     "gender": "men",
     "image": "assets/product-sunglasses.jpg",
@@ -1267,7 +1267,7 @@ const products = [
   },
   {
     "name": "Blue-Light Screen Glasses",
-    "price": 779,
+    "price": 769,
     "category": "eyewear",
     "gender": "unisex",
     "image": "assets/product-glasses.jpg",
@@ -1291,7 +1291,7 @@ const products = [
   },
   {
     "name": "Casual Canvas Belt",
-    "price": 469,
+    "price": 461,
     "category": "accessories",
     "gender": "men",
     "image": "assets/product-belt.jpg",
@@ -1317,7 +1317,7 @@ const products = [
   },
   {
     "name": "Chunky Cable-Knit Wool Sweater",
-    "price": 1399,
+    "price": 1385,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-cable-sweater.jpg",
@@ -1344,7 +1344,7 @@ const products = [
   },
   {
     "name": "Colorblock Streetwear Fleece Hoodie",
-    "price": 1399,
+    "price": 1385,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-colorblock-hoodie.jpg",
@@ -1370,7 +1370,7 @@ const products = [
   },
   {
     "name": "Corduroy Sherpa Trucker Jacket",
-    "price": 2199,
+    "price": 2155,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-corduroy-jacket.jpg",
@@ -1397,7 +1397,7 @@ const products = [
   },
   {
     "name": "Charcoal Fleece Cargo Lowers",
-    "price": 1149,
+    "price": 1077,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-cargo-joggers.jpg",
@@ -1405,7 +1405,7 @@ const products = [
       "assets/winter-cargo-joggers.jpg"
     ],
     "description": "Heavyweight fleece-lined winter cargo joggers with cuffed ankles.",
-    "originalPrice": 1449,
+    "originalPrice": 1399,
     "featured": true,
     "stock": 60,
     "sizes": [
@@ -1424,7 +1424,7 @@ const products = [
   },
   {
     "name": "Nordic Fair Isle Knit Sweater",
-    "price": 1499,
+    "price": 1462,
     "category": "winter",
     "gender": "women",
     "image": "assets/winter-fairisle-sweater.jpg",
@@ -1450,7 +1450,7 @@ const products = [
   },
   {
     "name": "Acid-Washed Sage Oversized Hoodie",
-    "price": 1349,
+    "price": 1308,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-sage-hoodie.jpg",
@@ -1476,7 +1476,7 @@ const products = [
   },
   {
     "name": "Olive Quilted Puffer Bomber Jacket",
-    "price": 2049,
+    "price": 2001,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-olive-puffer.jpg",
@@ -1502,7 +1502,7 @@ const products = [
   },
   {
     "name": "Heavyweight Baggy Fleece Lowers",
-    "price": 1029,
+    "price": 1000,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-baggy-sweatpants.jpg",
@@ -1528,7 +1528,7 @@ const products = [
   },
   {
     "name": "Espresso Quarter-Zip Knit Sweater",
-    "price": 1399,
+    "price": 1385,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-qzip-sweater.jpg",
@@ -1554,7 +1554,7 @@ const products = [
   },
   {
     "name": "Heavyweight Forest Fleece Hoodie",
-    "price": 1499,
+    "price": 1462,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-oversized-hoodie.jpg",
@@ -1580,7 +1580,7 @@ const products = [
   },
   {
     "name": "Suede Shearling Aviator Jacket",
-    "price": 2349,
+    "price": 2001,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-shearling-jacket.jpg",
@@ -1588,7 +1588,7 @@ const products = [
       "assets/winter-shearling-jacket.jpg"
     ],
     "description": "Chocolate faux-suede biker aviator jacket with warm shearling trim.",
-    "originalPrice": 2999,
+    "originalPrice": 2599,
     "featured": false,
     "stock": 60,
     "sizes": [
@@ -1606,7 +1606,7 @@ const products = [
   },
   {
     "name": "Espresso Corduroy Winter Lowers",
-    "price": 1179,
+    "price": 1154,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-corduroy-trousers.jpg",
@@ -1633,7 +1633,7 @@ const products = [
   },
   {
     "name": "Navy & Cream Striped Knit Sweater",
-    "price": 1249,
+    "price": 1231,
     "category": "winter",
     "gender": "women",
     "image": "assets/winter-striped-sweater.jpg",
@@ -1659,7 +1659,7 @@ const products = [
   },
   {
     "name": "Sherpa-Lined Winter Zip Hoodie",
-    "price": 1699,
+    "price": 1693,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-zip-hoodie.jpg",
@@ -1685,7 +1685,7 @@ const products = [
   },
   {
     "name": "Matte Black Quilted Puffer Jacket",
-    "price": 2199,
+    "price": 2155,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-puffer-jacket.jpg",
@@ -1711,7 +1711,7 @@ const products = [
   },
   {
     "name": "Navy Thermal Striped Track Lowers",
-    "price": 999,
+    "price": 1000,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-track-lowers.jpg",
@@ -1737,7 +1737,7 @@ const products = [
   },
   {
     "name": "Camel Button-Up Knit Cardigan",
-    "price": 1549,
+    "price": 1539,
     "category": "winter",
     "gender": "women",
     "image": "assets/winter-cardigan.jpg",
@@ -1763,7 +1763,7 @@ const products = [
   },
   {
     "name": "Half-Zip Polar Fleece Pullover",
-    "price": 1349,
+    "price": 1308,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-fleece-pullover.jpg",
@@ -1789,7 +1789,7 @@ const products = [
   },
   {
     "name": "Tailored Charcoal Wool Overcoat",
-    "price": 2749,
+    "price": 2694,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-wool-overcoat.jpg",
@@ -1815,7 +1815,7 @@ const products = [
   },
   {
     "name": "Ribbed Charcoal Turtleneck Sweater",
-    "price": 1099,
+    "price": 1077,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-turtleneck-sweater.jpg",
@@ -1841,7 +1841,7 @@ const products = [
   },
   {
     "name": "Classic Navy Wool Varsity Jacket",
-    "price": 1999,
+    "price": 1693,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-varsity-jacket.jpg",
@@ -1849,7 +1849,7 @@ const products = [
       "assets/winter-varsity-jacket.jpg"
     ],
     "description": "Wool-blend navy & cream varsity jacket with striped ribbed trim.",
-    "originalPrice": 2549,
+    "originalPrice": 2199,
     "featured": false,
     "stock": 60,
     "sizes": [
@@ -1867,7 +1867,7 @@ const products = [
   },
   {
     "name": "Quilted Charcoal Puffer Vest",
-    "price": 1249,
+    "price": 1231,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-puffer-vest.jpg",
@@ -1893,7 +1893,7 @@ const products = [
   },
   {
     "name": "Tan Suede Shearling Chelsea Boots",
-    "price": 1949,
+    "price": 1924,
     "category": "shoes",
     "gender": "women",
     "image": "assets/winter-chelsea-boots.jpg",
@@ -1920,7 +1920,7 @@ const products = [
   },
   {
     "name": "Winter Scarf, Beanie & Gloves Set",
-    "price": 779,
+    "price": 692,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-scarf-beanie.jpg",
@@ -1928,7 +1928,7 @@ const products = [
       "assets/winter-scarf-beanie.jpg"
     ],
     "description": "3-piece burgundy & oatmeal ribbed wool scarf, beanie and gloves set.",
-    "originalPrice": 999,
+    "originalPrice": 899,
     "featured": false,
     "stock": 60,
     "sizes": [
@@ -1943,7 +1943,7 @@ const products = [
   },
   {
     "name": "Women's Pearl-Button Cable Cardigan",
-    "price": 1499,
+    "price": 1462,
     "category": "winter",
     "gender": "women",
     "image": "assets/women-cropped-cardigan.jpg",
@@ -1970,7 +1970,7 @@ const products = [
   },
   {
     "name": "Women's Blush Pink Cropped Puffer",
-    "price": 1949,
+    "price": 1924,
     "category": "winter",
     "gender": "women",
     "image": "assets/women-pink-puffer.jpg",
@@ -1997,7 +1997,7 @@ const products = [
   },
   {
     "name": "Women's Belted Beige Trench Coat",
-    "price": 2899,
+    "price": 2848,
     "category": "winter",
     "gender": "women",
     "image": "assets/women-beige-trench.jpg",
@@ -2024,7 +2024,7 @@ const products = [
   },
   {
     "name": "Women's Burgundy Ribbed Sweater Dress",
-    "price": 1549,
+    "price": 1539,
     "category": "winter",
     "gender": "women",
     "image": "assets/women-sweater-dress.jpg",
@@ -2051,7 +2051,7 @@ const products = [
   },
   {
     "name": "Women's Lavender Oversized Hoodie",
-    "price": 1349,
+    "price": 1308,
     "category": "winter",
     "gender": "women",
     "image": "assets/women-lavender-hoodie.jpg",
@@ -2078,7 +2078,7 @@ const products = [
   },
   {
     "name": "Women's High-Waist Wool Trousers",
-    "price": 1399,
+    "price": 1385,
     "category": "clothing",
     "gender": "women",
     "image": "assets/women-wide-trousers.jpg",
@@ -2105,7 +2105,7 @@ const products = [
   },
   {
     "name": "Women's Emerald Floral Midi Dress",
-    "price": 1499,
+    "price": 1462,
     "category": "clothing",
     "gender": "women",
     "image": "assets/women-midi-dress.jpg",
@@ -2132,7 +2132,7 @@ const products = [
   },
   {
     "name": "Women's Charcoal Pleated Midi Skirt",
-    "price": 1179,
+    "price": 1154,
     "category": "clothing",
     "gender": "women",
     "image": "assets/women-pleated-skirt.jpg",
@@ -2159,7 +2159,7 @@ const products = [
   },
   {
     "name": "Men's Tailored Navy Smart Blazer",
-    "price": 2599,
+    "price": 2540,
     "category": "clothing",
     "gender": "men",
     "image": "assets/men-navy-blazer.jpg",
@@ -2185,7 +2185,7 @@ const products = [
   },
   {
     "name": "Men's Textured Ribbed Knit Polo",
-    "price": 1179,
+    "price": 1154,
     "category": "clothing",
     "gender": "men",
     "image": "assets/men-knit-polo.jpg",
@@ -2211,7 +2211,7 @@ const products = [
   },
   {
     "name": "Men's Olive Utility Cargo Pants",
-    "price": 1399,
+    "price": 1385,
     "category": "clothing",
     "gender": "men",
     "image": "assets/men-cargo-pants.jpg",
@@ -2238,7 +2238,7 @@ const products = [
   },
   {
     "name": "Men's Camel Suede Bomber Jacket",
-    "price": 2199,
+    "price": 2155,
     "category": "winter",
     "gender": "men",
     "image": "assets/men-suede-bomber.jpg",
@@ -2284,7 +2284,7 @@ module.exports = { products, syncProducts };
 
 async function main() {
   await connectDB();
-  console.log(`Seeded/updated ${await syncProducts()} curated VASTRA fashion products (market prices with 20-23% OFF).`);
+  console.log(`Seeded/updated ${await syncProducts()} curated VASTRA fashion products (market prices with Flat 23% OFF).`);
 }
 if (require.main === module) {
   main().catch(err => { console.error("Product seeding failed:", err.message); process.exitCode = 1; })

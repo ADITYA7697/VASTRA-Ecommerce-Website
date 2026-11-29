@@ -3,7 +3,7 @@ window.products = [
   {
     "id": 1,
     "name": "Essential Cotton T-Shirt",
-    "price": 599,
+    "price": 577,
     "category": "clothing",
     "image": "assets/product-tshirt.jpg",
     "description": "A soft everyday tee with a clean, versatile fit.",
@@ -25,7 +25,7 @@ window.products = [
   {
     "id": 2,
     "name": "Relaxed Premium Hoodie",
-    "price": 1399,
+    "price": 1385,
     "category": "clothing",
     "image": "assets/product-hoodie.jpg",
     "description": "A relaxed layer with a modern streetwear silhouette.",
@@ -47,7 +47,7 @@ window.products = [
   {
     "id": 3,
     "name": "Straight Fit Denim Jeans",
-    "price": 1499,
+    "price": 1462,
     "category": "clothing",
     "image": "assets/product-jeans.jpg",
     "description": "Timeless denim with an easy straight-leg fit.",
@@ -69,7 +69,7 @@ window.products = [
   {
     "id": 4,
     "name": "Oxford Casual Shirt",
-    "price": 1179,
+    "price": 1154,
     "category": "clothing",
     "image": "assets/product-shirt.jpg",
     "description": "A polished everyday shirt for workdays and weekends.",
@@ -91,7 +91,7 @@ window.products = [
   {
     "id": 5,
     "name": "Minimal Utility Jacket",
-    "price": 1799,
+    "price": 1770,
     "category": "clothing",
     "image": "assets/product-bomber.jpg",
     "description": "A versatile outer layer with clean lines and useful pockets.",
@@ -113,7 +113,7 @@ window.products = [
   {
     "id": 6,
     "name": "Everyday Crewneck Sweatshirt",
-    "price": 1179,
+    "price": 1154,
     "category": "clothing",
     "image": "assets/product-sweatshirt.jpg",
     "description": "A comfortable crewneck made for effortless layering.",
@@ -135,7 +135,7 @@ window.products = [
   {
     "id": 7,
     "name": "Linen Blend Summer Shirt",
-    "price": 1099,
+    "price": 1077,
     "category": "clothing",
     "image": "assets/product-linen-shirt.jpg",
     "description": "Breathable, relaxed styling for warm-weather days.",
@@ -157,7 +157,7 @@ window.products = [
   {
     "id": 8,
     "name": "Wide-Leg Casual Trousers",
-    "price": 1249,
+    "price": 1231,
     "category": "clothing",
     "image": "assets/product-trousers.jpg",
     "description": "Modern wide-leg trousers with an easy drape.",
@@ -179,7 +179,7 @@ window.products = [
   {
     "id": 9,
     "name": "Classic White Sneakers",
-    "price": 1399,
+    "price": 1385,
     "category": "shoes",
     "image": "assets/product-white-sneakers.jpg",
     "description": "A clean sneaker profile designed for everyday outfits.",
@@ -202,7 +202,7 @@ window.products = [
   {
     "id": 10,
     "name": "Retro Street Sneakers",
-    "price": 1499,
+    "price": 1462,
     "category": "shoes",
     "image": "assets/product-retro-sneakers.jpg",
     "description": "Retro-inspired trainers with a sporty finish.",
@@ -225,7 +225,7 @@ window.products = [
   {
     "id": 11,
     "name": "Structured Everyday Backpack",
-    "price": 1179,
+    "price": 1154,
     "category": "bags",
     "image": "assets/product-backpack.jpg",
     "description": "A streamlined backpack for daily essentials.",
@@ -244,7 +244,7 @@ window.products = [
   {
     "id": 12,
     "name": "Minimal Crossbody Bag",
-    "price": 999,
+    "price": 1000,
     "category": "bags",
     "image": "assets/product-crossbody.jpg",
     "description": "A compact crossbody bag for hands-free everyday carry.",
@@ -263,7 +263,7 @@ window.products = [
   {
     "id": 13,
     "name": "Modern Black Sunglasses",
-    "price": 949,
+    "price": 923,
     "category": "eyewear",
     "image": "assets/product-sunglasses.jpg",
     "description": "A timeless frame that adds a sharp finishing touch.",
@@ -281,7 +281,7 @@ window.products = [
   {
     "id": 14,
     "name": "Everyday Optical Frames",
-    "price": 949,
+    "price": 923,
     "category": "eyewear",
     "image": "assets/product-glasses.jpg",
     "description": "Lightweight, understated frames for a clean look.",
@@ -300,7 +300,7 @@ window.products = [
   {
     "id": 15,
     "name": "Classic Leather-Look Belt",
-    "price": 629,
+    "price": 615,
     "category": "accessories",
     "image": "assets/product-belt.jpg",
     "description": "A versatile finishing detail for smart-casual outfits.",
@@ -322,7 +322,7 @@ window.products = [
   {
     "id": 16,
     "name": "Ribbed Knit Beanie",
-    "price": 389,
+    "price": 384,
     "category": "accessories",
     "image": "assets/winter-scarf-beanie.jpg",
     "description": "A soft ribbed beanie for cool days and relaxed fits.",
@@ -341,7 +341,7 @@ window.products = [
   {
     "id": 17,
     "name": "Minimal Everyday Tote",
-    "price": 779,
+    "price": 769,
     "category": "bags",
     "image": "assets/product-tote.jpg",
     "description": "A reusable carryall with a simple, roomy silhouette.",
@@ -360,7 +360,7 @@ window.products = [
   {
     "id": 18,
     "name": "Lightweight Bomber Jacket",
-    "price": 1899,
+    "price": 1847,
     "category": "clothing",
     "image": "assets/product-bomber.jpg",
     "description": "An easy-to-style jacket for transitional weather.",
@@ -382,7 +382,7 @@ window.products = [
   {
     "id": 19,
     "name": "Basic Round Neck Tee",
-    "price": 469,
+    "price": 461,
     "category": "clothing",
     "image": "assets/product-tshirt.jpg",
     "description": "A light, breathable round-neck tee for everyday wear.",
@@ -405,7 +405,7 @@ window.products = [
   {
     "id": 20,
     "name": "Printed Graphic T-Shirt",
-    "price": 499,
+    "price": 500,
     "category": "clothing",
     "image": "assets/product-tshirt.jpg",
     "description": "A soft cotton T-shirt with a simple street-style look.",
@@ -427,7 +427,7 @@ window.products = [
   {
     "id": 21,
     "name": "Cotton Casual Shirt",
-    "price": 949,
+    "price": 923,
     "category": "clothing",
     "image": "assets/product-shirt.jpg",
     "description": "An easy-care cotton shirt for college, office or outings.",
@@ -449,7 +449,7 @@ window.products = [
   {
     "id": 22,
     "name": "Lightweight Zip Hoodie",
-    "price": 1179,
+    "price": 1154,
     "category": "clothing",
     "image": "assets/product-hoodie.jpg",
     "description": "A light zip-up hoodie for cool evenings and travel.",
@@ -471,7 +471,7 @@ window.products = [
   {
     "id": 23,
     "name": "Slim Fit Denim Jeans",
-    "price": 1399,
+    "price": 1385,
     "category": "clothing",
     "image": "assets/product-jeans.jpg",
     "description": "Comfortable stretch denim with a clean slim fit.",
@@ -493,7 +493,7 @@ window.products = [
   {
     "id": 24,
     "name": "Casual Jogger Trousers",
-    "price": 949,
+    "price": 923,
     "category": "clothing",
     "image": "assets/product-trousers.jpg",
     "description": "Relaxed jogger-style trousers made for all-day comfort.",
@@ -515,7 +515,7 @@ window.products = [
   {
     "id": 25,
     "name": "Everyday Canvas Sneakers",
-    "price": 999,
+    "price": 1000,
     "category": "shoes",
     "image": "assets/product-white-sneakers.jpg",
     "description": "Light canvas sneakers that go with almost everything.",
@@ -537,7 +537,7 @@ window.products = [
   {
     "id": 26,
     "name": "Mini Sling Crossbody Bag",
-    "price": 779,
+    "price": 769,
     "category": "bags",
     "image": "assets/product-crossbody.jpg",
     "description": "A compact sling bag for phone, wallet and daily essentials.",
@@ -556,7 +556,7 @@ window.products = [
   {
     "id": 27,
     "name": "Daily Canvas Tote",
-    "price": 549,
+    "price": 538,
     "category": "bags",
     "image": "assets/product-tote.jpg",
     "description": "A roomy canvas tote for shopping, college or work.",
@@ -575,7 +575,7 @@ window.products = [
   {
     "id": 28,
     "name": "Round Frame Sunglasses",
-    "price": 699,
+    "price": 692,
     "category": "eyewear",
     "image": "assets/product-sunglasses.jpg",
     "description": "Lightweight UV-protection sunglasses with a classic round frame.",
@@ -593,7 +593,7 @@ window.products = [
   {
     "id": 29,
     "name": "Everyday Reversible Belt",
-    "price": 549,
+    "price": 538,
     "category": "accessories",
     "image": "assets/product-belt.jpg",
     "description": "A reversible black/brown belt with a polished buckle.",
@@ -614,7 +614,7 @@ window.products = [
   {
     "id": 30,
     "name": "Classic Cotton Polo T-Shirt",
-    "price": 699,
+    "price": 692,
     "category": "clothing",
     "image": "assets/product-tshirt.jpg",
     "description": "A smart polo tee in breathable cotton for work and weekends.",
@@ -636,7 +636,7 @@ window.products = [
   {
     "id": 31,
     "name": "Slim Chino Trousers",
-    "price": 1249,
+    "price": 1231,
     "category": "clothing",
     "image": "assets/product-trousers.jpg",
     "description": "Easy-stretch slim chinos that dress up or down.",
@@ -659,7 +659,7 @@ window.products = [
   {
     "id": 32,
     "name": "Mini Everyday Backpack",
-    "price": 999,
+    "price": 1000,
     "category": "bags",
     "image": "assets/product-backpack.jpg",
     "description": "A compact backpack for college, commute and short trips.",
@@ -678,7 +678,7 @@ window.products = [
   {
     "id": 33,
     "name": "Oversized Drop-Shoulder Tee",
-    "price": 719,
+    "price": 692,
     "category": "clothing",
     "image": "assets/product-tshirt.jpg",
     "description": "A roomy drop-shoulder tee in heavy cotton.",
@@ -700,7 +700,7 @@ window.products = [
   {
     "id": 34,
     "name": "V-Neck Cotton Tee",
-    "price": 499,
+    "price": 500,
     "category": "clothing",
     "image": "assets/product-tshirt.jpg",
     "description": "A clean everyday v-neck in soft combed cotton.",
@@ -722,7 +722,7 @@ window.products = [
   {
     "id": 35,
     "name": "Striped Casual Shirt",
-    "price": 989,
+    "price": 962,
     "category": "clothing",
     "image": "assets/product-shirt.jpg",
     "description": "A light striped shirt for college and weekends.",
@@ -744,7 +744,7 @@ window.products = [
   {
     "id": 36,
     "name": "Checked Flannel Shirt",
-    "price": 1099,
+    "price": 1077,
     "category": "clothing",
     "image": "assets/product-shirt.jpg",
     "description": "A warm checked shirt that layers easily.",
@@ -766,7 +766,7 @@ window.products = [
   {
     "id": 37,
     "name": "Half Sleeve Linen Shirt",
-    "price": 999,
+    "price": 1000,
     "category": "clothing",
     "image": "assets/product-linen-shirt.jpg",
     "description": "Breathable half-sleeve shirt for hot days.",
@@ -788,7 +788,7 @@ window.products = [
   {
     "id": 38,
     "name": "Pullover Fleece Hoodie",
-    "price": 1349,
+    "price": 1308,
     "category": "clothing",
     "image": "assets/product-hoodie.jpg",
     "description": "A cosy fleece-lined pullover hoodie.",
@@ -810,7 +810,7 @@ window.products = [
   {
     "id": 39,
     "name": "Basic Crew Sweatshirt",
-    "price": 999,
+    "price": 1000,
     "category": "clothing",
     "image": "assets/product-sweatshirt.jpg",
     "description": "A simple crew-neck sweatshirt for everyday wear.",
@@ -832,7 +832,7 @@ window.products = [
   {
     "id": 40,
     "name": "Tapered Fit Jeans",
-    "price": 1399,
+    "price": 1385,
     "category": "clothing",
     "image": "assets/product-jeans.jpg",
     "description": "Comfortable tapered jeans with a little stretch.",
@@ -855,7 +855,7 @@ window.products = [
   {
     "id": 41,
     "name": "Cargo Pocket Trousers",
-    "price": 1349,
+    "price": 1308,
     "category": "clothing",
     "image": "assets/product-trousers.jpg",
     "description": "Utility cargo trousers with roomy side pockets.",
@@ -878,7 +878,7 @@ window.products = [
   {
     "id": 42,
     "name": "Track Pants Joggers",
-    "price": 849,
+    "price": 846,
     "category": "clothing",
     "image": "assets/product-trousers.jpg",
     "description": "Soft track pants for gym, travel and home.",
@@ -900,7 +900,7 @@ window.products = [
   {
     "id": 43,
     "name": "Light Windcheater Jacket",
-    "price": 1329,
+    "price": 1308,
     "category": "clothing",
     "image": "assets/product-bomber.jpg",
     "description": "A lightweight jacket for breezy days and rain.",
@@ -922,7 +922,7 @@ window.products = [
   {
     "id": 44,
     "name": "Low-Top Canvas Shoes",
-    "price": 949,
+    "price": 923,
     "category": "shoes",
     "image": "assets/product-white-sneakers.jpg",
     "description": "Easy canvas shoes with a cushioned insole.",
@@ -945,7 +945,7 @@ window.products = [
   {
     "id": 45,
     "name": "Slip-On Casual Sneakers",
-    "price": 1179,
+    "price": 1154,
     "category": "shoes",
     "image": "assets/product-retro-sneakers.jpg",
     "description": "Laceless slip-ons for quick everyday wear.",
@@ -968,7 +968,7 @@ window.products = [
   {
     "id": 46,
     "name": "Laptop Backpack 20L",
-    "price": 1399,
+    "price": 1385,
     "category": "bags",
     "image": "assets/product-backpack.jpg",
     "description": "A 20L backpack with a padded laptop sleeve.",
@@ -987,7 +987,7 @@ window.products = [
   {
     "id": 47,
     "name": "Printed Shopper Tote",
-    "price": 549,
+    "price": 538,
     "category": "bags",
     "image": "assets/product-tote.jpg",
     "description": "A light printed tote for groceries and college.",
@@ -1006,7 +1006,7 @@ window.products = [
   {
     "id": 48,
     "name": "Aviator Sunglasses",
-    "price": 779,
+    "price": 769,
     "category": "eyewear",
     "image": "assets/product-sunglasses.jpg",
     "description": "Classic aviators with UV protection.",
@@ -1025,7 +1025,7 @@ window.products = [
   {
     "id": 49,
     "name": "Blue-Light Screen Glasses",
-    "price": 779,
+    "price": 769,
     "category": "eyewear",
     "image": "assets/product-glasses.jpg",
     "description": "Anti-glare frames for long screen hours.",
@@ -1044,7 +1044,7 @@ window.products = [
   {
     "id": 50,
     "name": "Casual Canvas Belt",
-    "price": 469,
+    "price": 461,
     "category": "accessories",
     "image": "assets/product-belt.jpg",
     "description": "A sturdy canvas belt with a metal buckle.",
@@ -1065,7 +1065,7 @@ window.products = [
   {
     "id": 51,
     "name": "Chunky Cable-Knit Wool Sweater",
-    "price": 1399,
+    "price": 1385,
     "originalPrice": 1799,
     "category": "winter",
     "image": "assets/winter-cable-sweater.jpg",
@@ -1087,7 +1087,7 @@ window.products = [
   {
     "id": 52,
     "name": "Colorblock Streetwear Fleece Hoodie",
-    "price": 1399,
+    "price": 1385,
     "originalPrice": 1799,
     "category": "winter",
     "image": "assets/winter-colorblock-hoodie.jpg",
@@ -1108,7 +1108,7 @@ window.products = [
   {
     "id": 53,
     "name": "Corduroy Sherpa Trucker Jacket",
-    "price": 2199,
+    "price": 2155,
     "originalPrice": 2799,
     "category": "winter",
     "image": "assets/winter-corduroy-jacket.jpg",
@@ -1130,8 +1130,8 @@ window.products = [
   {
     "id": 54,
     "name": "Charcoal Fleece Cargo Lowers",
-    "price": 1149,
-    "originalPrice": 1449,
+    "price": 1077,
+    "originalPrice": 1399,
     "category": "winter",
     "image": "assets/winter-cargo-joggers.jpg",
     "description": "Heavyweight fleece-lined winter cargo joggers with cuffed ankles.",
@@ -1152,7 +1152,7 @@ window.products = [
   {
     "id": 55,
     "name": "Nordic Fair Isle Knit Sweater",
-    "price": 1499,
+    "price": 1462,
     "originalPrice": 1899,
     "category": "winter",
     "image": "assets/winter-fairisle-sweater.jpg",
@@ -1173,7 +1173,7 @@ window.products = [
   {
     "id": 56,
     "name": "Acid-Washed Sage Oversized Hoodie",
-    "price": 1349,
+    "price": 1308,
     "originalPrice": 1699,
     "category": "winter",
     "image": "assets/winter-sage-hoodie.jpg",
@@ -1194,7 +1194,7 @@ window.products = [
   {
     "id": 57,
     "name": "Olive Quilted Puffer Bomber Jacket",
-    "price": 2049,
+    "price": 2001,
     "originalPrice": 2599,
     "category": "winter",
     "image": "assets/winter-olive-puffer.jpg",
@@ -1215,7 +1215,7 @@ window.products = [
   {
     "id": 58,
     "name": "Heavyweight Baggy Fleece Lowers",
-    "price": 1029,
+    "price": 1000,
     "originalPrice": 1299,
     "category": "winter",
     "image": "assets/winter-baggy-sweatpants.jpg",
@@ -1236,7 +1236,7 @@ window.products = [
   {
     "id": 59,
     "name": "Espresso Quarter-Zip Knit Sweater",
-    "price": 1399,
+    "price": 1385,
     "originalPrice": 1799,
     "category": "winter",
     "image": "assets/winter-qzip-sweater.jpg",
@@ -1257,7 +1257,7 @@ window.products = [
   {
     "id": 60,
     "name": "Heavyweight Forest Fleece Hoodie",
-    "price": 1499,
+    "price": 1462,
     "originalPrice": 1899,
     "category": "winter",
     "image": "assets/winter-oversized-hoodie.jpg",
@@ -1278,8 +1278,8 @@ window.products = [
   {
     "id": 61,
     "name": "Suede Shearling Aviator Jacket",
-    "price": 2349,
-    "originalPrice": 2999,
+    "price": 2001,
+    "originalPrice": 2599,
     "category": "winter",
     "image": "assets/winter-shearling-jacket.jpg",
     "description": "Chocolate faux-suede biker aviator jacket with warm shearling trim.",
@@ -1299,7 +1299,7 @@ window.products = [
   {
     "id": 62,
     "name": "Espresso Corduroy Winter Lowers",
-    "price": 1179,
+    "price": 1154,
     "originalPrice": 1499,
     "category": "winter",
     "image": "assets/winter-corduroy-trousers.jpg",
@@ -1321,7 +1321,7 @@ window.products = [
   {
     "id": 63,
     "name": "Navy & Cream Striped Knit Sweater",
-    "price": 1249,
+    "price": 1231,
     "originalPrice": 1599,
     "category": "winter",
     "image": "assets/winter-striped-sweater.jpg",
@@ -1342,7 +1342,7 @@ window.products = [
   {
     "id": 64,
     "name": "Sherpa-Lined Winter Zip Hoodie",
-    "price": 1699,
+    "price": 1693,
     "originalPrice": 2199,
     "category": "winter",
     "image": "assets/winter-zip-hoodie.jpg",
@@ -1363,7 +1363,7 @@ window.products = [
   {
     "id": 65,
     "name": "Matte Black Quilted Puffer Jacket",
-    "price": 2199,
+    "price": 2155,
     "originalPrice": 2799,
     "category": "winter",
     "image": "assets/winter-puffer-jacket.jpg",
@@ -1384,7 +1384,7 @@ window.products = [
   {
     "id": 66,
     "name": "Navy Thermal Striped Track Lowers",
-    "price": 999,
+    "price": 1000,
     "originalPrice": 1299,
     "category": "winter",
     "image": "assets/winter-track-lowers.jpg",
@@ -1405,7 +1405,7 @@ window.products = [
   {
     "id": 67,
     "name": "Camel Button-Up Knit Cardigan",
-    "price": 1549,
+    "price": 1539,
     "originalPrice": 1999,
     "category": "winter",
     "image": "assets/winter-cardigan.jpg",
@@ -1426,7 +1426,7 @@ window.products = [
   {
     "id": 68,
     "name": "Half-Zip Polar Fleece Pullover",
-    "price": 1349,
+    "price": 1308,
     "originalPrice": 1699,
     "category": "winter",
     "image": "assets/winter-fleece-pullover.jpg",
@@ -1447,7 +1447,7 @@ window.products = [
   {
     "id": 69,
     "name": "Tailored Charcoal Wool Overcoat",
-    "price": 2749,
+    "price": 2694,
     "originalPrice": 3499,
     "category": "winter",
     "image": "assets/winter-wool-overcoat.jpg",
@@ -1468,7 +1468,7 @@ window.products = [
   {
     "id": 70,
     "name": "Ribbed Charcoal Turtleneck Sweater",
-    "price": 1099,
+    "price": 1077,
     "originalPrice": 1399,
     "category": "winter",
     "image": "assets/winter-turtleneck-sweater.jpg",
@@ -1489,8 +1489,8 @@ window.products = [
   {
     "id": 71,
     "name": "Classic Navy Wool Varsity Jacket",
-    "price": 1999,
-    "originalPrice": 2549,
+    "price": 1693,
+    "originalPrice": 2199,
     "category": "winter",
     "image": "assets/winter-varsity-jacket.jpg",
     "description": "Wool-blend navy & cream varsity jacket with striped ribbed trim.",
@@ -1510,7 +1510,7 @@ window.products = [
   {
     "id": 72,
     "name": "Quilted Charcoal Puffer Vest",
-    "price": 1249,
+    "price": 1231,
     "originalPrice": 1599,
     "category": "winter",
     "image": "assets/winter-puffer-vest.jpg",
@@ -1531,7 +1531,7 @@ window.products = [
   {
     "id": 73,
     "name": "Tan Suede Shearling Chelsea Boots",
-    "price": 1949,
+    "price": 1924,
     "originalPrice": 2499,
     "category": "shoes",
     "image": "assets/winter-chelsea-boots.jpg",
@@ -1553,8 +1553,8 @@ window.products = [
   {
     "id": 74,
     "name": "Winter Scarf, Beanie & Gloves Set",
-    "price": 779,
-    "originalPrice": 999,
+    "price": 692,
+    "originalPrice": 899,
     "category": "winter",
     "image": "assets/winter-scarf-beanie.jpg",
     "description": "3-piece burgundy & oatmeal ribbed wool scarf, beanie and gloves set.",
@@ -1571,7 +1571,7 @@ window.products = [
   {
     "id": 75,
     "name": "Women's Pearl-Button Cable Cardigan",
-    "price": 1499,
+    "price": 1462,
     "originalPrice": 1899,
     "category": "winter",
     "gender": "women",
@@ -1593,7 +1593,7 @@ window.products = [
   {
     "id": 76,
     "name": "Women's Blush Pink Cropped Puffer",
-    "price": 1949,
+    "price": 1924,
     "originalPrice": 2499,
     "category": "winter",
     "gender": "women",
@@ -1615,7 +1615,7 @@ window.products = [
   {
     "id": 77,
     "name": "Women's Belted Beige Trench Coat",
-    "price": 2899,
+    "price": 2848,
     "originalPrice": 3699,
     "category": "winter",
     "gender": "women",
@@ -1637,7 +1637,7 @@ window.products = [
   {
     "id": 78,
     "name": "Women's Burgundy Ribbed Sweater Dress",
-    "price": 1549,
+    "price": 1539,
     "originalPrice": 1999,
     "category": "winter",
     "gender": "women",
@@ -1659,7 +1659,7 @@ window.products = [
   {
     "id": 79,
     "name": "Women's Lavender Oversized Hoodie",
-    "price": 1349,
+    "price": 1308,
     "originalPrice": 1699,
     "category": "winter",
     "gender": "women",
@@ -1681,7 +1681,7 @@ window.products = [
   {
     "id": 80,
     "name": "Women's High-Waist Wool Trousers",
-    "price": 1399,
+    "price": 1385,
     "originalPrice": 1799,
     "category": "clothing",
     "gender": "women",
@@ -1703,7 +1703,7 @@ window.products = [
   {
     "id": 81,
     "name": "Women's Emerald Floral Midi Dress",
-    "price": 1499,
+    "price": 1462,
     "originalPrice": 1899,
     "category": "clothing",
     "gender": "women",
@@ -1725,7 +1725,7 @@ window.products = [
   {
     "id": 82,
     "name": "Women's Charcoal Pleated Midi Skirt",
-    "price": 1179,
+    "price": 1154,
     "originalPrice": 1499,
     "category": "clothing",
     "gender": "women",
@@ -1747,7 +1747,7 @@ window.products = [
   {
     "id": 83,
     "name": "Men's Tailored Navy Smart Blazer",
-    "price": 2599,
+    "price": 2540,
     "originalPrice": 3299,
     "category": "clothing",
     "gender": "men",
@@ -1768,7 +1768,7 @@ window.products = [
   {
     "id": 84,
     "name": "Men's Textured Ribbed Knit Polo",
-    "price": 1179,
+    "price": 1154,
     "originalPrice": 1499,
     "category": "clothing",
     "gender": "men",
@@ -1789,7 +1789,7 @@ window.products = [
   {
     "id": 85,
     "name": "Men's Olive Utility Cargo Pants",
-    "price": 1399,
+    "price": 1385,
     "originalPrice": 1799,
     "category": "clothing",
     "gender": "men",
@@ -1811,7 +1811,7 @@ window.products = [
   {
     "id": 86,
     "name": "Men's Camel Suede Bomber Jacket",
-    "price": 2199,
+    "price": 2155,
     "originalPrice": 2799,
     "category": "winter",
     "gender": "men",
