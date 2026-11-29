@@ -5,7 +5,7 @@ const Product = require("./models/Product");
 const products = [
   {
     "name": "Essential Cotton T-Shirt",
-    "price": 577,
+    "price": 607,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-tshirt.jpg",
@@ -32,7 +32,7 @@ const products = [
   },
   {
     "name": "Relaxed Premium Hoodie",
-    "price": 1385,
+    "price": 1403,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-hoodie.jpg",
@@ -59,7 +59,7 @@ const products = [
   },
   {
     "name": "Straight Fit Denim Jeans",
-    "price": 1462,
+    "price": 1443,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-jeans.jpg",
@@ -86,7 +86,7 @@ const products = [
   },
   {
     "name": "Oxford Casual Shirt",
-    "price": 1154,
+    "price": 1199,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-shirt.jpg",
@@ -113,7 +113,7 @@ const products = [
   },
   {
     "name": "Minimal Utility Jacket",
-    "price": 1770,
+    "price": 1885,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-bomber.jpg",
@@ -167,7 +167,7 @@ const products = [
   },
   {
     "name": "Linen Blend Summer Shirt",
-    "price": 1077,
+    "price": 1105,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-linen-shirt.jpg",
@@ -194,7 +194,7 @@ const products = [
   },
   {
     "name": "Wide-Leg Casual Trousers",
-    "price": 1231,
+    "price": 1199,
     "category": "clothing",
     "gender": "women",
     "image": "assets/product-trousers.jpg",
@@ -221,7 +221,7 @@ const products = [
   },
   {
     "name": "Classic White Sneakers",
-    "price": 1385,
+    "price": 1439,
     "category": "shoes",
     "gender": "unisex",
     "image": "assets/product-white-sneakers.jpg",
@@ -240,8 +240,7 @@ const products = [
       "10"
     ],
     "colors": [
-      "White",
-      "Red"
+      "White"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -249,7 +248,7 @@ const products = [
   },
   {
     "name": "Retro Street Sneakers",
-    "price": 1462,
+    "price": 1481,
     "category": "shoes",
     "gender": "unisex",
     "image": "assets/product-retro-sneakers.jpg",
@@ -277,7 +276,7 @@ const products = [
   },
   {
     "name": "Structured Everyday Backpack",
-    "price": 1154,
+    "price": 1214,
     "category": "bags",
     "gender": "unisex",
     "image": "assets/product-backpack.jpg",
@@ -292,8 +291,7 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Black",
-      "Olive"
+      "Black"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -301,7 +299,7 @@ const products = [
   },
   {
     "name": "Minimal Crossbody Bag",
-    "price": 1000,
+    "price": 987,
     "category": "bags",
     "gender": "women",
     "image": "assets/product-crossbody.jpg",
@@ -316,7 +314,6 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Black",
       "Tan"
     ],
     "active": true,
@@ -325,12 +322,12 @@ const products = [
   },
   {
     "name": "Modern Black Sunglasses",
-    "price": 923,
+    "price": 947,
     "category": "eyewear",
     "gender": "unisex",
-    "image": "assets/product-sunglasses.jpg",
+    "image": "assets/eye-black-wayfarer.jpg",
     "images": [
-      "assets/product-sunglasses.jpg"
+      "assets/eye-black-wayfarer.jpg"
     ],
     "description": "A timeless frame that adds a sharp finishing touch.",
     "originalPrice": 1199,
@@ -348,12 +345,12 @@ const products = [
   },
   {
     "name": "Everyday Optical Frames",
-    "price": 923,
+    "price": 983,
     "category": "eyewear",
     "gender": "unisex",
-    "image": "assets/product-glasses.jpg",
+    "image": "assets/eye-optical-black.jpg",
     "images": [
-      "assets/product-glasses.jpg"
+      "assets/eye-optical-black.jpg"
     ],
     "description": "Lightweight, understated frames for a clean look.",
     "originalPrice": 1199,
@@ -363,8 +360,7 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Black",
-      "Tortoise"
+      "Black"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -375,9 +371,9 @@ const products = [
     "price": 615,
     "category": "accessories",
     "gender": "men",
-    "image": "assets/product-belt.jpg",
+    "image": "assets/acc-belt-brown.jpg",
     "images": [
-      "assets/product-belt.jpg"
+      "assets/acc-belt-brown.jpg"
     ],
     "description": "A versatile finishing detail for smart-casual outfits.",
     "originalPrice": 799,
@@ -390,7 +386,6 @@ const products = [
       "XL"
     ],
     "colors": [
-      "Black",
       "Brown"
     ],
     "active": true,
@@ -399,12 +394,12 @@ const products = [
   },
   {
     "name": "Ribbed Knit Beanie",
-    "price": 384,
+    "price": 389,
     "category": "accessories",
     "gender": "unisex",
-    "image": "assets/winter-scarf-beanie.jpg",
+    "image": "assets/acc-beanie-black.jpg",
     "images": [
-      "assets/winter-scarf-beanie.jpg"
+      "assets/acc-beanie-black.jpg"
     ],
     "description": "A soft ribbed beanie for cool days and relaxed fits.",
     "originalPrice": 499,
@@ -414,8 +409,7 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Black",
-      "Grey"
+      "Charcoal Black"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -423,12 +417,12 @@ const products = [
   },
   {
     "name": "Minimal Everyday Tote",
-    "price": 769,
+    "price": 809,
     "category": "bags",
     "gender": "women",
-    "image": "assets/product-tote.jpg",
+    "image": "assets/bag-tote-beige.jpg",
     "images": [
-      "assets/product-tote.jpg"
+      "assets/bag-tote-beige.jpg"
     ],
     "description": "A reusable carryall with a simple, roomy silhouette.",
     "originalPrice": 999,
@@ -438,8 +432,7 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Natural",
-      "Black"
+      "Natural Beige"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -447,7 +440,7 @@ const products = [
   },
   {
     "name": "Lightweight Bomber Jacket",
-    "price": 1847,
+    "price": 1871,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-bomber.jpg",
@@ -474,7 +467,7 @@ const products = [
   },
   {
     "name": "Basic Round Neck Tee",
-    "price": 461,
+    "price": 455,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-tshirt.jpg",
@@ -502,7 +495,7 @@ const products = [
   },
   {
     "name": "Printed Graphic T-Shirt",
-    "price": 500,
+    "price": 519,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-tshirt.jpg",
@@ -529,7 +522,7 @@ const products = [
   },
   {
     "name": "Cotton Casual Shirt",
-    "price": 923,
+    "price": 983,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-shirt.jpg",
@@ -583,7 +576,7 @@ const products = [
   },
   {
     "name": "Slim Fit Denim Jeans",
-    "price": 1385,
+    "price": 1421,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-jeans.jpg",
@@ -610,7 +603,7 @@ const products = [
   },
   {
     "name": "Casual Jogger Trousers",
-    "price": 923,
+    "price": 899,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-trousers.jpg",
@@ -637,12 +630,12 @@ const products = [
   },
   {
     "name": "Everyday Canvas Sneakers",
-    "price": 1000,
+    "price": 1039,
     "category": "shoes",
     "gender": "unisex",
-    "image": "assets/product-white-sneakers.jpg",
+    "image": "assets/shoe-navy-canvas.jpg",
     "images": [
-      "assets/product-white-sneakers.jpg"
+      "assets/shoe-navy-canvas.jpg"
     ],
     "description": "Light canvas sneakers that go with almost everything.",
     "originalPrice": 1299,
@@ -656,6 +649,7 @@ const products = [
       "10"
     ],
     "colors": [
+      "Navy",
       "White"
     ],
     "active": true,
@@ -664,12 +658,12 @@ const products = [
   },
   {
     "name": "Mini Sling Crossbody Bag",
-    "price": 769,
+    "price": 779,
     "category": "bags",
     "gender": "women",
-    "image": "assets/product-crossbody.jpg",
+    "image": "assets/bag-sling-black.jpg",
     "images": [
-      "assets/product-crossbody.jpg"
+      "assets/bag-sling-black.jpg"
     ],
     "description": "A compact sling bag for phone, wallet and daily essentials.",
     "originalPrice": 999,
@@ -679,8 +673,7 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Black",
-      "Tan"
+      "Matte Black"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -688,12 +681,12 @@ const products = [
   },
   {
     "name": "Daily Canvas Tote",
-    "price": 538,
+    "price": 566,
     "category": "bags",
     "gender": "women",
-    "image": "assets/product-tote.jpg",
+    "image": "assets/bag-tote-olive.jpg",
     "images": [
-      "assets/product-tote.jpg"
+      "assets/bag-tote-olive.jpg"
     ],
     "description": "A roomy canvas tote for shopping, college or work.",
     "originalPrice": 699,
@@ -703,8 +696,7 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Beige",
-      "Black"
+      "Olive Green"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -712,12 +704,12 @@ const products = [
   },
   {
     "name": "Round Frame Sunglasses",
-    "price": 692,
+    "price": 683,
     "category": "eyewear",
     "gender": "unisex",
-    "image": "assets/product-sunglasses.jpg",
+    "image": "assets/eye-round-tortoise.jpg",
     "images": [
-      "assets/product-sunglasses.jpg"
+      "assets/eye-round-tortoise.jpg"
     ],
     "description": "Lightweight UV-protection sunglasses with a classic round frame.",
     "originalPrice": 899,
@@ -727,7 +719,7 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Black"
+      "Tortoise Brown"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -735,12 +727,12 @@ const products = [
   },
   {
     "name": "Everyday Reversible Belt",
-    "price": 538,
+    "price": 552,
     "category": "accessories",
     "gender": "men",
-    "image": "assets/product-belt.jpg",
+    "image": "assets/acc-belt-reversible.jpg",
     "images": [
-      "assets/product-belt.jpg"
+      "assets/acc-belt-reversible.jpg"
     ],
     "description": "A reversible black/brown belt with a polished buckle.",
     "originalPrice": 699,
@@ -752,8 +744,7 @@ const products = [
       "XL"
     ],
     "colors": [
-      "Black",
-      "Brown"
+      "Matte Black"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -761,7 +752,7 @@ const products = [
   },
   {
     "name": "Classic Cotton Polo T-Shirt",
-    "price": 692,
+    "price": 737,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-tshirt.jpg",
@@ -816,12 +807,12 @@ const products = [
   },
   {
     "name": "Mini Everyday Backpack",
-    "price": 1000,
+    "price": 1013,
     "category": "bags",
     "gender": "unisex",
-    "image": "assets/product-backpack.jpg",
+    "image": "assets/bag-backpack-navy.jpg",
     "images": [
-      "assets/product-backpack.jpg"
+      "assets/bag-backpack-navy.jpg"
     ],
     "description": "A compact backpack for college, commute and short trips.",
     "originalPrice": 1299,
@@ -831,8 +822,7 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Black",
-      "Navy"
+      "Deep Navy"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -840,7 +830,7 @@ const products = [
   },
   {
     "name": "Oversized Drop-Shoulder Tee",
-    "price": 692,
+    "price": 728,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-tshirt.jpg",
@@ -867,7 +857,7 @@ const products = [
   },
   {
     "name": "V-Neck Cotton Tee",
-    "price": 500,
+    "price": 506,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-tshirt.jpg",
@@ -894,7 +884,7 @@ const products = [
   },
   {
     "name": "Striped Casual Shirt",
-    "price": 962,
+    "price": 949,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-shirt.jpg",
@@ -921,7 +911,7 @@ const products = [
   },
   {
     "name": "Checked Flannel Shirt",
-    "price": 1077,
+    "price": 1119,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-shirt.jpg",
@@ -948,7 +938,7 @@ const products = [
   },
   {
     "name": "Half Sleeve Linen Shirt",
-    "price": 1000,
+    "price": 1065,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-linen-shirt.jpg",
@@ -1002,7 +992,7 @@ const products = [
   },
   {
     "name": "Basic Crew Sweatshirt",
-    "price": 1000,
+    "price": 1026,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-sweatshirt.jpg",
@@ -1029,7 +1019,7 @@ const products = [
   },
   {
     "name": "Tapered Fit Jeans",
-    "price": 1385,
+    "price": 1349,
     "category": "clothing",
     "gender": "men",
     "image": "assets/product-jeans.jpg",
@@ -1057,7 +1047,7 @@ const products = [
   },
   {
     "name": "Cargo Pocket Trousers",
-    "price": 1308,
+    "price": 1359,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-trousers.jpg",
@@ -1085,7 +1075,7 @@ const products = [
   },
   {
     "name": "Track Pants Joggers",
-    "price": 846,
+    "price": 857,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-trousers.jpg",
@@ -1112,7 +1102,7 @@ const products = [
   },
   {
     "name": "Light Windcheater Jacket",
-    "price": 1308,
+    "price": 1376,
     "category": "clothing",
     "gender": "unisex",
     "image": "assets/product-bomber.jpg",
@@ -1139,12 +1129,12 @@ const products = [
   },
   {
     "name": "Low-Top Canvas Shoes",
-    "price": 923,
+    "price": 911,
     "category": "shoes",
     "gender": "unisex",
-    "image": "assets/product-white-sneakers.jpg",
+    "image": "assets/shoe-olive-lowtop.jpg",
     "images": [
-      "assets/product-white-sneakers.jpg"
+      "assets/shoe-olive-lowtop.jpg"
     ],
     "description": "Easy canvas shoes with a cushioned insole.",
     "originalPrice": 1199,
@@ -1158,8 +1148,8 @@ const products = [
       "10"
     ],
     "colors": [
-      "White",
-      "Black"
+      "Olive",
+      "Gum"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -1167,12 +1157,12 @@ const products = [
   },
   {
     "name": "Slip-On Casual Sneakers",
-    "price": 1154,
+    "price": 1184,
     "category": "shoes",
     "gender": "unisex",
-    "image": "assets/product-retro-sneakers.jpg",
+    "image": "assets/shoe-charcoal-slipon.jpg",
     "images": [
-      "assets/product-retro-sneakers.jpg"
+      "assets/shoe-charcoal-slipon.jpg"
     ],
     "description": "Laceless slip-ons for quick everyday wear.",
     "originalPrice": 1499,
@@ -1186,8 +1176,8 @@ const products = [
       "10"
     ],
     "colors": [
-      "Grey",
-      "Navy"
+      "Charcoal",
+      "White"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -1195,12 +1185,12 @@ const products = [
   },
   {
     "name": "Laptop Backpack 20L",
-    "price": 1385,
+    "price": 1475,
     "category": "bags",
     "gender": "unisex",
-    "image": "assets/product-backpack.jpg",
+    "image": "assets/bag-laptop-grey.jpg",
     "images": [
-      "assets/product-backpack.jpg"
+      "assets/bag-laptop-grey.jpg"
     ],
     "description": "A 20L backpack with a padded laptop sleeve.",
     "originalPrice": 1799,
@@ -1210,8 +1200,7 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Black",
-      "Grey"
+      "Charcoal Grey"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -1222,9 +1211,9 @@ const products = [
     "price": 538,
     "category": "bags",
     "gender": "women",
-    "image": "assets/product-tote.jpg",
+    "image": "assets/bag-tote-printed.jpg",
     "images": [
-      "assets/product-tote.jpg"
+      "assets/bag-tote-printed.jpg"
     ],
     "description": "A light printed tote for groceries and college.",
     "originalPrice": 699,
@@ -1234,8 +1223,8 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Natural",
-      "Black"
+      "Cream",
+      "Forest Green"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -1243,12 +1232,12 @@ const products = [
   },
   {
     "name": "Aviator Sunglasses",
-    "price": 769,
+    "price": 779,
     "category": "eyewear",
     "gender": "men",
-    "image": "assets/product-sunglasses.jpg",
+    "image": "assets/eye-aviator-gold.jpg",
     "images": [
-      "assets/product-sunglasses.jpg"
+      "assets/eye-aviator-gold.jpg"
     ],
     "description": "Classic aviators with UV protection.",
     "originalPrice": 999,
@@ -1259,7 +1248,7 @@ const products = [
     ],
     "colors": [
       "Gold",
-      "Black"
+      "Green"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -1267,12 +1256,12 @@ const products = [
   },
   {
     "name": "Blue-Light Screen Glasses",
-    "price": 769,
+    "price": 809,
     "category": "eyewear",
     "gender": "unisex",
-    "image": "assets/product-glasses.jpg",
+    "image": "assets/eye-bluelight-clear.jpg",
     "images": [
-      "assets/product-glasses.jpg"
+      "assets/eye-bluelight-clear.jpg"
     ],
     "description": "Anti-glare frames for long screen hours.",
     "originalPrice": 999,
@@ -1282,8 +1271,7 @@ const products = [
       "One Size"
     ],
     "colors": [
-      "Black",
-      "Clear"
+      "Crystal Clear"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -1291,12 +1279,12 @@ const products = [
   },
   {
     "name": "Casual Canvas Belt",
-    "price": 461,
+    "price": 467,
     "category": "accessories",
     "gender": "men",
-    "image": "assets/product-belt.jpg",
+    "image": "assets/acc-belt-canvas.jpg",
     "images": [
-      "assets/product-belt.jpg"
+      "assets/acc-belt-canvas.jpg"
     ],
     "description": "A sturdy canvas belt with a metal buckle.",
     "originalPrice": 599,
@@ -1308,8 +1296,7 @@ const products = [
       "XL"
     ],
     "colors": [
-      "Olive",
-      "Black"
+      "Olive Green"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -1317,7 +1304,7 @@ const products = [
   },
   {
     "name": "Chunky Cable-Knit Wool Sweater",
-    "price": 1385,
+    "price": 1367,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-cable-sweater.jpg",
@@ -1344,7 +1331,7 @@ const products = [
   },
   {
     "name": "Colorblock Streetwear Fleece Hoodie",
-    "price": 1385,
+    "price": 1439,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-colorblock-hoodie.jpg",
@@ -1370,7 +1357,7 @@ const products = [
   },
   {
     "name": "Corduroy Sherpa Trucker Jacket",
-    "price": 2155,
+    "price": 1885,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-corduroy-jacket.jpg",
@@ -1378,7 +1365,7 @@ const products = [
       "assets/winter-corduroy-jacket.jpg"
     ],
     "description": "Warm tan ribbed corduroy jacket with plush cream sherpa collar.",
-    "originalPrice": 2799,
+    "originalPrice": 2299,
     "featured": true,
     "stock": 60,
     "sizes": [
@@ -1424,7 +1411,7 @@ const products = [
   },
   {
     "name": "Nordic Fair Isle Knit Sweater",
-    "price": 1462,
+    "price": 1500,
     "category": "winter",
     "gender": "women",
     "image": "assets/winter-fairisle-sweater.jpg",
@@ -1450,7 +1437,7 @@ const products = [
   },
   {
     "name": "Acid-Washed Sage Oversized Hoodie",
-    "price": 1308,
+    "price": 1274,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-sage-hoodie.jpg",
@@ -1476,7 +1463,7 @@ const products = [
   },
   {
     "name": "Olive Quilted Puffer Bomber Jacket",
-    "price": 2001,
+    "price": 1759,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-olive-puffer.jpg",
@@ -1484,7 +1471,7 @@ const products = [
       "assets/winter-olive-puffer.jpg"
     ],
     "description": "Windproof olive quilted puffer bomber with stand collar & zip pockets.",
-    "originalPrice": 2599,
+    "originalPrice": 2199,
     "featured": true,
     "stock": 60,
     "sizes": [
@@ -1502,7 +1489,7 @@ const products = [
   },
   {
     "name": "Heavyweight Baggy Fleece Lowers",
-    "price": 1000,
+    "price": 1013,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-baggy-sweatpants.jpg",
@@ -1528,7 +1515,7 @@ const products = [
   },
   {
     "name": "Espresso Quarter-Zip Knit Sweater",
-    "price": 1385,
+    "price": 1457,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-qzip-sweater.jpg",
@@ -1554,7 +1541,7 @@ const products = [
   },
   {
     "name": "Heavyweight Forest Fleece Hoodie",
-    "price": 1462,
+    "price": 1443,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-oversized-hoodie.jpg",
@@ -1580,7 +1567,7 @@ const products = [
   },
   {
     "name": "Suede Shearling Aviator Jacket",
-    "price": 2001,
+    "price": 1974,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-shearling-jacket.jpg",
@@ -1588,7 +1575,7 @@ const products = [
       "assets/winter-shearling-jacket.jpg"
     ],
     "description": "Chocolate faux-suede biker aviator jacket with warm shearling trim.",
-    "originalPrice": 2599,
+    "originalPrice": 2499,
     "featured": false,
     "stock": 60,
     "sizes": [
@@ -1606,7 +1593,7 @@ const products = [
   },
   {
     "name": "Espresso Corduroy Winter Lowers",
-    "price": 1154,
+    "price": 1229,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-corduroy-trousers.jpg",
@@ -1659,7 +1646,7 @@ const products = [
   },
   {
     "name": "Sherpa-Lined Winter Zip Hoodie",
-    "price": 1693,
+    "price": 1715,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-zip-hoodie.jpg",
@@ -1685,7 +1672,7 @@ const products = [
   },
   {
     "name": "Matte Black Quilted Puffer Jacket",
-    "price": 2155,
+    "price": 1862,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-puffer-jacket.jpg",
@@ -1693,7 +1680,7 @@ const products = [
       "assets/winter-puffer-jacket.jpg"
     ],
     "description": "Insulated hooded matte black puffer jacket for chilly nights.",
-    "originalPrice": 2799,
+    "originalPrice": 2299,
     "featured": false,
     "stock": 60,
     "sizes": [
@@ -1711,7 +1698,7 @@ const products = [
   },
   {
     "name": "Navy Thermal Striped Track Lowers",
-    "price": 1000,
+    "price": 1013,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-track-lowers.jpg",
@@ -1737,7 +1724,7 @@ const products = [
   },
   {
     "name": "Camel Button-Up Knit Cardigan",
-    "price": 1539,
+    "price": 1519,
     "category": "winter",
     "gender": "women",
     "image": "assets/winter-cardigan.jpg",
@@ -1763,7 +1750,7 @@ const products = [
   },
   {
     "name": "Half-Zip Polar Fleece Pullover",
-    "price": 1308,
+    "price": 1359,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-fleece-pullover.jpg",
@@ -1789,7 +1776,7 @@ const products = [
   },
   {
     "name": "Tailored Charcoal Wool Overcoat",
-    "price": 2694,
+    "price": 2377,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-wool-overcoat.jpg",
@@ -1797,7 +1784,7 @@ const products = [
       "assets/winter-wool-overcoat.jpg"
     ],
     "description": "Sharp longline charcoal wool-blend overcoat with notched lapels.",
-    "originalPrice": 3499,
+    "originalPrice": 2899,
     "featured": false,
     "stock": 60,
     "sizes": [
@@ -1841,7 +1828,7 @@ const products = [
   },
   {
     "name": "Classic Navy Wool Varsity Jacket",
-    "price": 1693,
+    "price": 1737,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-varsity-jacket.jpg",
@@ -1867,7 +1854,7 @@ const products = [
   },
   {
     "name": "Quilted Charcoal Puffer Vest",
-    "price": 1231,
+    "price": 1199,
     "category": "winter",
     "gender": "men",
     "image": "assets/winter-puffer-vest.jpg",
@@ -1893,7 +1880,7 @@ const products = [
   },
   {
     "name": "Tan Suede Shearling Chelsea Boots",
-    "price": 1924,
+    "price": 1759,
     "category": "shoes",
     "gender": "women",
     "image": "assets/winter-chelsea-boots.jpg",
@@ -1901,7 +1888,7 @@ const products = [
       "assets/winter-chelsea-boots.jpg"
     ],
     "description": "Warm tan suede ankle boots with shearling trim and chunky lug sole.",
-    "originalPrice": 2499,
+    "originalPrice": 2199,
     "featured": false,
     "stock": 60,
     "sizes": [
@@ -1920,7 +1907,7 @@ const products = [
   },
   {
     "name": "Winter Scarf, Beanie & Gloves Set",
-    "price": 692,
+    "price": 701,
     "category": "winter",
     "gender": "unisex",
     "image": "assets/winter-scarf-beanie.jpg",
@@ -1943,7 +1930,7 @@ const products = [
   },
   {
     "name": "Women's Pearl-Button Cable Cardigan",
-    "price": 1462,
+    "price": 1538,
     "category": "winter",
     "gender": "women",
     "image": "assets/women-cropped-cardigan.jpg",
@@ -1970,7 +1957,7 @@ const products = [
   },
   {
     "name": "Women's Blush Pink Cropped Puffer",
-    "price": 1924,
+    "price": 1671,
     "category": "winter",
     "gender": "women",
     "image": "assets/women-pink-puffer.jpg",
@@ -1978,7 +1965,7 @@ const products = [
       "assets/women-pink-puffer.jpg"
     ],
     "description": "Chic dusty-rose cropped quilted puffer jacket with high stand collar.",
-    "originalPrice": 2499,
+    "originalPrice": 2199,
     "featured": true,
     "stock": 60,
     "sizes": [
@@ -1997,7 +1984,7 @@ const products = [
   },
   {
     "name": "Women's Belted Beige Trench Coat",
-    "price": 2848,
+    "price": 2369,
     "category": "winter",
     "gender": "women",
     "image": "assets/women-beige-trench.jpg",
@@ -2005,7 +1992,7 @@ const products = [
       "assets/women-beige-trench.jpg"
     ],
     "description": "Double-breasted warm wool-blend trench overcoat with waist belt.",
-    "originalPrice": 3699,
+    "originalPrice": 2999,
     "featured": true,
     "stock": 60,
     "sizes": [
@@ -2024,7 +2011,7 @@ const products = [
   },
   {
     "name": "Women's Burgundy Ribbed Sweater Dress",
-    "price": 1539,
+    "price": 1639,
     "category": "winter",
     "gender": "women",
     "image": "assets/women-sweater-dress.jpg",
@@ -2078,7 +2065,7 @@ const products = [
   },
   {
     "name": "Women's High-Waist Wool Trousers",
-    "price": 1385,
+    "price": 1403,
     "category": "clothing",
     "gender": "women",
     "image": "assets/women-wide-trousers.jpg",
@@ -2105,7 +2092,7 @@ const products = [
   },
   {
     "name": "Women's Emerald Floral Midi Dress",
-    "price": 1462,
+    "price": 1538,
     "category": "clothing",
     "gender": "women",
     "image": "assets/women-midi-dress.jpg",
@@ -2132,7 +2119,7 @@ const products = [
   },
   {
     "name": "Women's Charcoal Pleated Midi Skirt",
-    "price": 1154,
+    "price": 1169,
     "category": "clothing",
     "gender": "women",
     "image": "assets/women-pleated-skirt.jpg",
@@ -2159,7 +2146,7 @@ const products = [
   },
   {
     "name": "Men's Tailored Navy Smart Blazer",
-    "price": 2540,
+    "price": 2051,
     "category": "clothing",
     "gender": "men",
     "image": "assets/men-navy-blazer.jpg",
@@ -2167,7 +2154,7 @@ const products = [
       "assets/men-navy-blazer.jpg"
     ],
     "description": "Sharp structured deep navy smart-casual blazer for events & office.",
-    "originalPrice": 3299,
+    "originalPrice": 2699,
     "featured": true,
     "stock": 60,
     "sizes": [
@@ -2185,7 +2172,7 @@ const products = [
   },
   {
     "name": "Men's Textured Ribbed Knit Polo",
-    "price": 1154,
+    "price": 1199,
     "category": "clothing",
     "gender": "men",
     "image": "assets/men-knit-polo.jpg",
@@ -2211,7 +2198,7 @@ const products = [
   },
   {
     "name": "Men's Olive Utility Cargo Pants",
-    "price": 1385,
+    "price": 1475,
     "category": "clothing",
     "gender": "men",
     "image": "assets/men-cargo-pants.jpg",
@@ -2238,7 +2225,7 @@ const products = [
   },
   {
     "name": "Men's Camel Suede Bomber Jacket",
-    "price": 2155,
+    "price": 1770,
     "category": "winter",
     "gender": "men",
     "image": "assets/men-suede-bomber.jpg",
@@ -2246,7 +2233,7 @@ const products = [
       "assets/men-suede-bomber.jpg"
     ],
     "description": "Sleek camel tan faux-suede bomber jacket with matte black zipper.",
-    "originalPrice": 2799,
+    "originalPrice": 2299,
     "featured": true,
     "stock": 60,
     "sizes": [
@@ -2257,6 +2244,114 @@ const products = [
     ],
     "colors": [
       "Camel Tan"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8
+  },
+  {
+    "name": "Women's Pastel Sage Oversized Sweatshirt",
+    "price": 1145,
+    "category": "winter",
+    "gender": "women",
+    "image": "assets/women-sage-sweatshirt.jpg",
+    "images": [
+      "assets/women-sage-sweatshirt.jpg"
+    ],
+    "description": "Soft brushed-fleece pastel sage crewneck sweatshirt with relaxed fit.",
+    "originalPrice": 1449,
+    "featured": false,
+    "stock": 60,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Pastel Sage"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8
+  },
+  {
+    "name": "Women's Cream Ribbed Knit Crop Top",
+    "price": 599,
+    "category": "clothing",
+    "gender": "women",
+    "image": "assets/women-ribbed-croptop.jpg",
+    "images": [
+      "assets/women-ribbed-croptop.jpg"
+    ],
+    "description": "Chic ivory mock-neck ribbed knit long-sleeve top for effortless layering.",
+    "originalPrice": 799,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Ivory Cream"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8
+  },
+  {
+    "name": "Women's High-Waist Straight Blue Denim",
+    "price": 1279,
+    "category": "clothing",
+    "gender": "women",
+    "image": "assets/women-highwaist-denim.jpg",
+    "images": [
+      "assets/women-highwaist-denim.jpg"
+    ],
+    "description": "Classic light-wash high-waist straight-leg denim jeans with comfort stretch.",
+    "originalPrice": 1599,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34"
+    ],
+    "colors": [
+      "Light Blue"
+    ],
+    "active": true,
+    "brand": "VASTRA",
+    "rating": 4.8
+  },
+  {
+    "name": "Women's Classic Black Tailored Blazer",
+    "price": 1793,
+    "category": "clothing",
+    "gender": "women",
+    "image": "assets/women-black-blazer.jpg",
+    "images": [
+      "assets/women-black-blazer.jpg"
+    ],
+    "description": "Structured jet-black single-breasted blazer for workwear and evening looks.",
+    "originalPrice": 2299,
+    "featured": true,
+    "stock": 60,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      "Jet Black"
     ],
     "active": true,
     "brand": "VASTRA",
@@ -2284,7 +2379,7 @@ module.exports = { products, syncProducts };
 
 async function main() {
   await connectDB();
-  console.log(`Seeded/updated ${await syncProducts()} curated VASTRA fashion products (market prices with Flat 23% OFF).`);
+  console.log(`Seeded/updated ${await syncProducts()} curated VASTRA fashion products (market prices with 18-25% OFF).`);
 }
 if (require.main === module) {
   main().catch(err => { console.error("Product seeding failed:", err.message); process.exitCode = 1; })
