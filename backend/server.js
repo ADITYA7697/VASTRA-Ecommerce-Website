@@ -86,6 +86,6 @@ if (require.main === module) {
     process.exit(1);
   }
   try { require("./utils/cookies").cookieOptions(); } catch (e) { console.error("Backend startup failed:", e.message); process.exit(1); }
-  connectDB().then(() => require("./seedProducts").syncProducts().then(n => console.log(`Catalog synced: ${n} products, all under ₹1000.`)).catch(e => console.warn("Catalog sync skipped:", e.message))).then(() => app.listen(PORT, () => console.log(`VASTRA API running: http://localhost:${PORT}`)))
+  connectDB().then(() => require("./seedProducts").syncProducts().then(n => console.log(`Catalog synced: ${n} products, synced cleanly.`)).catch(e => console.warn("Catalog sync skipped:", e.message))).then(() => app.listen(PORT, () => console.log(`VASTRA API running: http://localhost:${PORT}`)))
     .catch(err => { console.error("Backend startup failed:", err.message); process.exit(1); });
 }

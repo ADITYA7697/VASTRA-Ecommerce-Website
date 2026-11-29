@@ -59,7 +59,8 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
     if (n.includes('scarf') || n.includes('muffler') || n.includes('gloves') || n.includes('thermal knit beanie')) return assetPath('winter-scarf-beanie.jpg');
     if (n.includes('forest fleece hoodie') || n.includes('winter hoodie') || n.includes('thermal brushed pullover hoodie')) return assetPath('winter-oversized-hoodie.jpg');
     if (n.includes('t-shirt') || n.includes('tshirt') || n.includes('tee')) return assetPath('product-tshirt.jpg');
-    if (n.includes('hoodie') || n.includes('beanie')) return assetPath('product-hoodie.jpg');
+    if (n.includes('beanie')) return assetPath('winter-scarf-beanie.jpg');
+    if (n.includes('hoodie')) return assetPath('product-hoodie.jpg');
     if (n.includes('jean')) return assetPath('product-jeans.jpg');
     if (n.includes('oxford') || n.includes('casual shirt')) return assetPath('product-shirt.jpg');
     if (n.includes('bomber') || n.includes('utility jacket') || n.includes('jacket')) return assetPath('product-bomber.jpg');
@@ -167,14 +168,24 @@ const token = () => localStorage.getItem("vastraLoggedIn") === "true" ? "session
       const c = String(p.category || "").toLowerCase();
       const g = String(p.gender || "unisex").toLowerCase();
       const price = Number(p.price || 0);
-      const categoryOk = category === "all" || c === category ||
-        (category === "fashion" && c === "clothing") ||
-        (category === "clothing" && ["men","women","fashion"].includes(c));
+      const itemName = String(p.name || "").toLowerCase();
+      const strictCategoryMatch = (cat, prodCat, nm) => {
+        if (cat === "all") return true;
+        if (cat === "shoes") return prodCat === "shoes" && /shoe|sneaker|boot|loafer|slip-on|trainer/.test(nm);
+        if (cat === "bags") return prodCat === "bags" && /bag|backpack|tote|sling|crossbody|rucksack|pouch/.test(nm);
+        if (cat === "eyewear") return prodCat === "eyewear" && /sunglass|glass|frame|aviator|eyewear|optical/.test(nm);
+        if (cat === "accessories") return prodCat === "accessories" && /belt|beanie|scarf|glove|muffler|cap|watch|wallet/.test(nm);
+        if (cat === "winter") return prodCat === "winter";
+        if (cat === "clothing" || cat === "fashion") return prodCat === "clothing";
+        return prodCat === cat;
+      };
+      const categoryOk = strictCategoryMatch(category, c, itemName);
       const genderOk = gender === "all" || g === gender;
       let priceOk = true;
-      if (priceRange === "0-499") priceOk = price < 500;
-      else if (priceRange === "500-699") priceOk = price >= 500 && price < 700;
-      else if (priceRange === "700-999") priceOk = price >= 700 && price <= 999;
+      if (priceRange === "0-799") priceOk = price < 800;
+      else if (priceRange === "800-1499") priceOk = price >= 800 && price < 1500;
+      else if (priceRange === "1500-2199") priceOk = price >= 1500 && price < 2200;
+      else if (priceRange === "2200+") priceOk = price >= 2200;
       return categoryOk && genderOk && priceOk && matchesSearch(p, search);
     });
 

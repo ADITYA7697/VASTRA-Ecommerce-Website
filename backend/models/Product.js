@@ -3,8 +3,8 @@ const mongoose = require("mongoose");
 const schema = new mongoose.Schema({
   name: { type: String, required: true, trim: true, maxlength: 180 },
   description: { type: String, default: "" },
-  price: { type: Number, required: true, min: 0, max: [999, "Price must be under ₹1000."] },
-  originalPrice: { type: Number, min: 0, max: [1500, "MRP cannot be more than ₹1500."], default: null },
+  price: { type: Number, required: true, min: 0, max: [10000, "Price cannot exceed ₹10,000."] },
+  originalPrice: { type: Number, min: 0, max: [15000, "MRP cannot exceed ₹15,000."], default: null },
   category: { type: String, required: true, trim: true, index: true },
   gender: { type: String, enum: ["men", "women", "unisex"], default: "unisex", index: true },
   image: { type: String, default: "" },
